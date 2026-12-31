@@ -69,13 +69,25 @@ public sealed class AppConfig
             : !string.IsNullOrWhiteSpace(AiApiKey) && !string.IsNullOrWhiteSpace(AiEndpoint) && !string.IsNullOrWhiteSpace(AiModel);
 }
 
+public sealed record ModelOption(
+    string Id,
+    string NoteVi,
+    string NoteEn)
+{
+    public string DisplayLabel => string.IsNullOrWhiteSpace(NoteVi)
+        ? Id
+        : $"{Id} — {(L.Current == AppLanguage.Vietnamese ? NoteVi : NoteEn)}";
+
+    public override string ToString() => DisplayLabel;
+}
+
 public sealed record AiProviderPreset(
     AiProviderKind Kind,
     string DisplayName,
     string DefaultEndpoint,
     string DefaultModel,
     bool RequiresApiKey,
-    IReadOnlyList<string> SuggestedModels);
+    IReadOnlyList<ModelOption> SuggestedModels);
 
 public sealed record SmartChipInfo(
     string Label,

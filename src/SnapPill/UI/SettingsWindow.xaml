@@ -79,31 +79,22 @@
                         <TextBox x:Name="EndpointBox" Height="32" VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,0,10"
                                  Background="#111114" Foreground="#F4F4F5" BorderBrush="#3F3F46"/>
 
+                        <TextBlock x:Name="ModelLabel" Text="Chọn Model (Tiết kiệm / Vừa vừa / Nặng nhất)" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
                         <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,8,0">
-                                <TextBlock x:Name="ModelLabel" Text="Model (chọn trong danh sách)" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <ComboBox x:Name="ModelCombo" Height="32" IsEditable="True" VerticalContentAlignment="Center"/>
-                                    <Button x:Name="RefreshModelsBtn" Grid.Column="1" Content="↻" ToolTip="Tải danh sách model từ nhà cung cấp / Ollama"
-                                            Width="32" Height="32" Margin="6,0,0,0" Cursor="Hand"
-                                            Background="#27272A" Foreground="#E4E4E7" BorderThickness="0"
-                                            Click="RefreshModelsBtn_Click"/>
-                                </Grid>
-                            </StackPanel>
-                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                <TextBlock x:Name="ApiKeyLabel" Text="API Key (để trống nếu dùng Ollama)" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
-                                <PasswordBox x:Name="ApiKeyBox" Height="32" VerticalContentAlignment="Center" Padding="8,0"
-                                             Background="#111114" Foreground="#F4F4F5" BorderBrush="#3F3F46"/>
-                            </StackPanel>
+                            <ComboBox x:Name="ModelCombo" Height="34" IsEditable="False" VerticalContentAlignment="Center"/>
+                            <Button x:Name="RefreshModelsBtn" Grid.Column="1" Content="↻" ToolTip="Tải danh sách model đang có từ nhà cung cấp / Ollama"
+                                    Width="34" Height="34" Margin="6,0,0,0" Cursor="Hand"
+                                    Background="#27272A" Foreground="#E4E4E7" BorderThickness="0"
+                                    Click="RefreshModelsBtn_Click"/>
                         </Grid>
+
+                        <TextBlock x:Name="ApiKeyLabel" Text="API Key (để trống nếu dùng Ollama)" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
+                        <PasswordBox x:Name="ApiKeyBox" Height="32" VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,0,10"
+                                     Background="#111114" Foreground="#F4F4F5" BorderBrush="#3F3F46"/>
 
                         <TextBlock x:Name="CustomPromptLabel" Text="Ghi chú thêm cho AI (tuỳ chọn)" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
                         <TextBox x:Name="CustomPromptBox" Height="32" VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,0,12"

@@ -43,4 +43,20 @@ public class ConfigManagerTests
             if (File.Exists(tempFile)) File.Delete(tempFile);
         }
     }
+
+    [Fact]
+    public void Presets_ContainDefaultModelWithTierLabels()
+    {
+        foreach (var preset in ConfigManager.Presets)
+        {
+            Assert.NotEmpty(preset.SuggestedModels);
+            Assert.Contains(preset.SuggestedModels, m => m.Id == preset.DefaultModel);
+            Assert.All(preset.SuggestedModels, m =>
+            {
+                Assert.False(string.IsNullOrWhiteSpace(m.Id));
+                Assert.False(string.IsNullOrWhiteSpace(m.NoteVi));
+                Assert.False(string.IsNullOrWhiteSpace(m.NoteEn));
+            });
+        }
+    }
 }

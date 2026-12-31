@@ -39,7 +39,7 @@ public partial class SettingsWindow : Window
         var preset = ConfigManager.GetPreset(_config.AiProvider);
         ProviderCombo.SelectedItem = preset;
         EndpointBox.Text = _config.AiEndpoint;
-        PopulateModelList(preset.SuggestedModels, _config.AiModel);
+        PopulateModelList(preset, _config.AiModel);
         ApiKeyBox.Password = _config.AiApiKey;
         CustomPromptBox.Text = _config.CustomSystemPrompt;
 
@@ -48,17 +48,35 @@ public partial class SettingsWindow : Window
         TestAiBtn.Content = L.TestAi;
     }
 
-    private void PopulateModelList(IEnumerable<string> models, string? selectedModel)
+    private void PopulateModelList(AiProviderPreset preset, string? selectedModelId)
     {
-        var items = models.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-        if (!string.IsNullOrWhiteSpace(selectedModel) && !items.Contains(selectedModel, StringComparer.OrdinalIgnoreCase))
+        ModelCombo.IsEditable = preset.Kind == AiProviderKind.Custom;
+        var items = preset.SuggestedModels.ToList();
+        if (!string.IsNullOrWhiteSpace(selectedModelId) &&
+            !items.Any(m => string.Equals(m.Id, selectedModelId, StringComparison.OrdinalIgnoreCase)))
         {
-            items.Insert(0, selectedModel);
+            items.Insert(0, new ModelOption(selectedModelId, "Đã lưu", "Saved"));
         }
+
         ModelCombo.ItemsSource = items;
-        ModelCombo.Text = !string.IsNullOrWhiteSpace(selectedModel)
-            ? selectedModel
-            : (items.FirstOrDefault() ?? string.Empty);
+        var match = items.FirstOrDefault(m => string.Equals(m.Id, selectedModelId, StringComparison.OrdinalIgnoreCase))
+                    ?? items.FirstOrDefault(m => string.Equals(m.Id, preset.DefaultModel, StringComparison.OrdinalIgnoreCase))
+                    ?? items.FirstOrDefault();
+        ModelCombo.SelectedItem = match;
+        if (ModelCombo.IsEditable && match != null)
+        {
+            ModelCombo.Text = match.Id;
+        }
+    }
+
+    private string GetSelectedModelId()
+    {
+        if (ModelCombo.SelectedItem is ModelOption opt)
+            return opt.Id.Trim();
+
+        string raw = ModelCombo.Text.Trim();
+        int sep = raw.IndexOf(" — ", StringComparison.Ordinal);
+        return sep > 0 ? raw[..sep].Trim() : raw;
     }
 
     private void ProviderCombo_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
@@ -67,7 +85,7 @@ public partial class SettingsWindow : Window
         if (ProviderCombo.SelectedItem is AiProviderPreset preset)
         {
             EndpointBox.Text = preset.DefaultEndpoint;
-            PopulateModelList(preset.SuggestedModels, preset.DefaultModel);
+            PopulateModelList(preset, preset.DefaultModel);
         }
     }
 
@@ -82,8 +100,18 @@ public partial class SettingsWindow : Window
             var fetched = await AiClient.FetchModelsAsync(draft);
             if (fetched.Count > 0)
             {
-                string current = ModelCombo.Text.Trim();
-                PopulateModelList(fetched, fetched.Contains(current) ? current : fetched[0]);
+                var preset = ProviderCombo.SelectedItem as AiProviderPreset ?? ConfigManager.Presets[0];
+                var merged = new List<ModelOption>(preset.SuggestedModels);
+                foreach (string id in fetched)
+                {
+                    if (!merged.Any(m => string.Equals(m.Id, id, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        merged.Add(new ModelOption(id, "", ""));
+                    }
+                }
+                string currentId = GetSelectedModelId();
+                ModelCombo.ItemsSource = merged;
+                ModelCombo.SelectedItem = merged.FirstOrDefault(m => string.Equals(m.Id, currentId, StringComparison.OrdinalIgnoreCase)) ?? merged[0];
                 TestStatusText.Foreground = new SolidColorBrush(System.Windows.Media.Color.FromRgb(134, 239, 172));
                 TestStatusText.Text = L.T($"Đã tải {fetched.Count} model!", $"Loaded {fetched.Count} models!");
             }
@@ -124,7 +152,7 @@ public partial class SettingsWindow : Window
             ExcludedProcesses = excluded,
             AiProvider = preset.Kind,
             AiEndpoint = EndpointBox.Text.Trim(),
-            AiModel = ModelCombo.Text.Trim(),
+            AiModel = GetSelectedModelId(),
             AiApiKey = ApiKeyBox.Password.Trim(),
             CustomSystemPrompt = CustomPromptBox.Text.Trim()
         };
