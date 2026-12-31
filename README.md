@@ -1,57 +1,94 @@
-# SnapPill — PopClip & Smart AI Selection Bar for Windows 10/11
+# SnapPill — PopClip & Smart AI Pill cho Windows 10/11
 
-> **Free, open-source (MIT), zero-subscription** floating action pill for Windows 10 & 11. Highlight any text anywhere — Chrome, Edge, VS Code, Word, PDF, Notepad — and a crisp PopClip-style toolbar pops up right above your cursor without stealing window focus.
+> **Miễn phí 100% · Mã nguồn mở (MIT) · Không thu phí tháng · Không tracking**  
+> Bôi đen văn bản ở bất kỳ ứng dụng Windows nào (Chrome, Edge, VS Code, Word, PDF, Notepad) — thanh công cụ nổi kiểu PopClip bật lên ngay trên con trỏ mà **không làm mất vùng chọn**.
 
-*(Bản thay thế PopClip / SnipDo mã nguồn mở 100% miễn phí cho Windows 10/11 — không thu phí tháng, không tracking, không cần tài khoản.)*
+<p align="center">
+  <img src="assets/snappill-preview.gif" alt="SnapPill Demo Preview" width="760" />
+</p>
 
----
-
-## Tính năng nổi bật / Features
-
-### Chạy ngay 100% miễn phí (Không cần API key / Zero Setup)
-- **Smart Instant Chips** *(tự hiện ngay trên thanh Pill khi bôi đen)*:
-  - **Tính nhẩm tức thì:** Bôi đen `(125,000 * 3) + 45,000` -> hiện ngay `= 420,000` (bấm để copy).
-  - **Đổi tiền tệ tự động sang VND / USD:** Bôi đen `$29.99`, `249 USD`, `5000 JPY`, `500k` -> hiện ngay kết quả quy đổi.
-  - **Xem trước mã màu:** Bôi đen `#6366F1` hoặc `rgb(99, 102, 241)` -> hiện chấm màu trực quan + bấm copy mã chuyển đổi.
-  - **Đổi đơn vị nhanh:** `10 inches`, `5 miles`, `150 lbs`, `72 °F` -> tự đổi sang `cm`, `km`, `kg`, `°C`.
-- **Dịch nhanh Anh ↔ Việt miễn phí:** Tự nhận diện tiếng Việt hay ngoại ngữ và dịch 1-click ngay trong thẻ nổi, có nút **Thay thế (Replace)** dán đè trực tiếp lên đoạn đang chọn.
-- **Copy sạch (Plain Copy):** Xóa định dạng font/màu/khoảng trắng thừa khi copy.
-- **Mở link & Tạo mã QR:** Tự nhận diện URL/domain để mở nhanh hoặc hiện mã QR quét bằng điện thoại.
-- **Tìm nhanh Google:** 1 click tìm kiếm đoạn chữ đang chọn.
-
-### Tùy chọn AI (Ollama Local hoặc BYOK API Key)
-- **Tóm tắt (Summarize)** · **Sửa văn (Fix Grammar)** · **Giải thích văn bản / Code (Explain)**
-- Hỗ trợ sẵn preset cho **Ollama (chạy offline 100% miễn phí)**, **OpenAI**, **Google Gemini**, **DeepSeek**, **OpenRouter**, và mọi endpoint tương thích OpenAI.
-- Hỗ trợ nút **Thay thế (Replace)** dán đè kết quả AI vào thẳng ô nhập liệu bạn đang gõ.
-
-### Nhẹ, sạch và tôn trọng quyền riêng tư
-- **Không cướp focus cửa sổ** (`WS_EX_NOACTIVATE`): vùng chữ đang bôi đen không bị mất highlight.
-- **Ưu tiên đọc qua Windows UI Automation**, chỉ fallback sang `Ctrl+C` khi cần và **tự khôi phục Clipboard cũ của bạn**.
-- **Tự ẩn khi chạy game/app toàn màn hình** + danh sách ứng dụng loại trừ (`KeePass`, `1Password`, `Bitwarden`, v.v.).
-- Phím tắt bật/tắt nhanh mọi lúc: **`Ctrl + Alt + P`**.
+<p align="center">
+  <a href="https://github.com/hoangquocviet-dev/snappill/releases"><strong>Tải SnapPill.exe (Windows 10/11 64-bit)</strong></a> ·
+  <a href="assets/snappill-guide.mp4"><strong>Xem Video Hướng Dẫn Đầy Đủ (MP4 HD)</strong></a> ·
+  <a href="#huong-dan-tai-setup-va-thuc-hien"><strong>Hướng dẫn 3 bước</strong></a>
+</p>
 
 ---
 
-## Tải & Chạy nhanh / Download
+## Video hướng dẫn (Tải + Setup + Thực hiện)
 
-1. Vào mục **[Releases](https://github.com/hoangquocviet-dev/snappill/releases)** và tải `SnapPill.exe` (hoặc `SnapPill-Windows-x64.zip`).
-2. Chạy trực tiếp `SnapPill.exe` (không cần cài đặt, không cần cài thêm Python hay .NET Runtime).
-3. *(Lưu ý Windows SmartScreen)*: Vì ứng dụng mã nguồn mở độc lập không mua chứng chỉ ký số thương mại, lần đầu mở Windows có thể hiện cảnh báo xanh — bấm **More info -> Run anyway**, hoặc tự build từ mã nguồn bên dưới.
+> Xem nhanh bản xem trước ở GIF phía trên, hoặc mở trực tiếp file video hướng dẫn HD 1280×720 đầy đủ 3 bước tại:  
+> **[`assets/snappill-guide.mp4`](assets/snappill-guide.mp4)** *(~700 KB — hướng dẫn Tải từ GitHub Releases -> Mở & Setup -> Thực hiện bôi đen thực tế).*
+
+*(Khi tạo GitHub Release / chỉnh sửa README trực tiếp trên web GitHub, bạn cũng có thể kéo thả file `assets/snappill-guide.mp4` vào khung mô tả để GitHub tự tạo trình phát video inline có nút Play).*
 
 ---
 
-## Tự build từ mã nguồn / Build from Source
+## Ảnh chụp giao diện thực tế
+
+| Thanh Pill nổi & Dịch nhanh miễn phí | Cửa sổ Cài đặt (Tiếng Việt / English · AI BYOK / Ollama) |
+| :---: | :---: |
+| ![SnapPill Demo](assets/screenshot-demo.png) | ![SnapPill Settings](assets/screenshot-settings.png) |
+
+---
+
+<a id="huong-dan-tai-setup-va-thuc-hien"></a>
+## Hướng dẫn 3 bước: Tải -> Setup -> Thực hiện
+
+### Bước 1: Tải về (1 file duy nhất, không cần cài đặt)
+1. Vào mục **[Releases](https://github.com/hoangquocviet-dev/snappill/releases)** trên GitHub.
+2. Tải file **`SnapPill.exe`** (hoặc gói nén `SnapPill-Windows-x64.zip`).
+3. Không cần cài đặt, không cần cài thêm Python hay .NET Runtime.
+
+### Bước 2: Mở & Setup trong 10 giây
+1. Nhấp đúp mở **`SnapPill.exe`**.
+   - *Lưu ý Windows SmartScreen:* Vì ứng dụng mã nguồn mở cá nhân chưa mua chứng chỉ ký số thương mại, lần đầu mở Windows có thể hiện bảng cảnh báo xanh -> bấm **More info (Thông tin thêm)** -> **Run anyway (Vẫn chạy)**.
+2. Lần đầu chạy, SnapPill sẽ mở sẵn khung **Thử nhanh (Demo)** và thu gọn icon ở **khay hệ thống (System Tray)** góc dưới phải màn hình.
+3. Nhấp chuột phải vào icon SnapPill dưới khay hệ thống -> chọn **Cài đặt...** để tùy chỉnh:
+   - Ngôn ngữ giao diện: **Tiếng Việt** / **English**
+   - Giao diện thanh Pill: **Dark** / **Light**
+   - Bật **Tự khởi động cùng Windows** nếu muốn dùng hằng ngày
+   - **Phím tắt bật/tắt nhanh mọi lúc:** `Ctrl + Alt + P`
+4. *(Tùy chọn)* Cấu hình **AI (Ollama Local hoặc BYOK API Key)**:
+   - Các nút **Dịch nhanh, Copy sạch, Tính toán, Đổi tiền, Xem màu, Mở link, Mã QR** hoạt động **100% miễn phí ngay lập tức không cần API key**.
+   - Muốn dùng thêm **Tóm tắt / Sửa văn / Giải thích AI**, chọn **Ollama (Local - Free)** hoặc dán API Key cá nhân (**OpenAI, Google Gemini, DeepSeek, OpenRouter**), rồi bấm **Kiểm tra AI** -> **Lưu cài đặt**.
+
+### Bước 3: Thực hiện (Bôi đen là dùng ngay!)
+Mở bất kỳ trình duyệt, Word, PDF, VS Code hoặc chính cửa sổ **Thử nhanh** của SnapPill và dùng chuột **bôi đen**:
+
+| Bạn bôi đen... | SnapPill làm ngay lập tức |
+| :--- | :--- |
+| Câu tiếng Anh / ngoại ngữ | Bấm **Dịch** -> hiện bản dịch tiếng Việt miễn phí + nút **Thay thế** dán đè |
+| Biểu thức toán `(125,000 * 3) + 45,000` | Tự hiện chip xanh **`= 420,000`** ngay trên thanh Pill (bấm để copy) |
+| Giá ngoại tệ `$29.99`, `249 USD`, `5000 JPY`, `500k` | Tự hiện chip quy đổi **`≈ ... ₫`** hoặc **`≈ $...`** |
+| Mã màu `#6366F1` hoặc `rgb(99, 102, 241)` | Hiện chấm màu trực quan + bấm copy mã chuyển đổi |
+| Đơn vị `10 inches`, `5 miles`, `150 lbs`, `72 °F` | Tự đổi ngay sang `cm`, `km`, `kg`, `°C` |
+| Link website `https://...` | Hiện nút **Mở link** + **Mã QR** để quét nhanh bằng điện thoại |
+| Đoạn văn / đoạn code dài | Bấm **Tóm tắt**, **Sửa văn** hoặc **Giải thích** (khi đã bật Ollama/BYOK) |
+
+---
+
+## Quyền riêng tư & An toàn
+
+- **Không cướp focus cửa sổ** (`WS_EX_NOACTIVATE`), giữ nguyên vùng bôi đen để hỗ trợ nút **Thay thế (Replace)**.
+- **Ưu tiên đọc qua Windows UI Automation**, chỉ fallback sang `Ctrl+C` khi ứng dụng không hỗ trợ và **tự khôi phục lại nội dung Clipboard cũ** của bạn.
+- **Tự động im lặng** khi chạy game/ứng dụng toàn màn hình hoặc ứng dụng trong danh sách loại trừ (`KeePass`, `KeePassXC`, `1Password`, `Bitwarden`, `mstsc`, `Taskmgr`...).
+- **Mã nguồn mở MIT 100%**, không telemetry, không gửi dữ liệu về server trung gian.
+
+---
+
+## Tự build & chạy Unit Tests từ mã nguồn
 
 Yêu cầu: [.NET 10 SDK](https://dotnet.microsoft.com/download) trên Windows 10/11.
 
 ```powershell
-# Chạy unit tests
+# Chạy toàn bộ 24 unit tests (xUnit)
 dotnet test SnapPill.sln -c Release
 
-# Chạy trực tiếp chế độ demo
+# Chạy trực tiếp cửa sổ thử nhanh
 dotnet run --project src/SnapPill/SnapPill.csproj -- --demo
 
-# Đóng gói 1 file SnapPill.exe duy nhất (self-contained, không cần cài .NET)
+# Đóng gói 1 file SnapPill.exe duy nhất (chạy độc lập)
 dotnet publish src/SnapPill/SnapPill.csproj `
   -c Release -r win-x64 --self-contained true `
   -p:PublishSingleFile=true `
