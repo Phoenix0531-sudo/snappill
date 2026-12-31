@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>SnapPill</AssemblyName>
+    <RootNamespace>SnapPill</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Hoang Quoc Viet</Authors>
+    <Description>Free, open-source floating selection action bar (PopClip alternative) with instant math, currency, QR, free translation &amp; BYOK/Ollama AI for Windows 10/11.</Description>
+    <Copyright>Copyright (c) 2026 Hoang Quoc Viet - MIT License</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+
+</Project>

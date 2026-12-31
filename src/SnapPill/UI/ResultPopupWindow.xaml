@@ -1,0 +1,127 @@
+<Window x:Class="SnapPill.UI.ResultPopupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        SizeToContent="Height"
+        Width="410">
+    <Grid Margin="14">
+        <Border x:Name="CardBorder"
+                CornerRadius="16"
+                Padding="16,13"
+                BorderThickness="1"
+                Background="#F518181B"
+                BorderBrush="#38FFFFFF">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="24" ShadowDepth="8" Opacity="0.45" Color="#000000"/>
+            </Border.Effect>
+            <StackPanel>
+                <!-- Header -->
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="TitleText"
+                                   Text="SnapPill"
+                                   FontFamily="Segoe UI Semibold"
+                                   FontSize="13"
+                                   Foreground="#F4F4F5"/>
+                        <Border x:Name="BadgeBorder"
+                                CornerRadius="6"
+                                Padding="6,2"
+                                Margin="8,0,0,0"
+                                Background="#263B82F6"
+                                Visibility="Collapsed">
+                            <TextBlock x:Name="BadgeText"
+                                       FontSize="11"
+                                       FontFamily="Segoe UI Semibold"
+                                       Foreground="#93C5FD"/>
+                        </Border>
+                    </StackPanel>
+                    <Button x:Name="CloseBtn"
+                            Grid.Column="1"
+                            Content="✕"
+                            Width="24"
+                            Height="24"
+                            Cursor="Hand"
+                            Focusable="False"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="#A1A1AA"
+                            Click="CloseBtn_Click"/>
+                </Grid>
+
+                <!-- Text Result -->
+                <ScrollViewer x:Name="TextScroll"
+                              MaxHeight="280"
+                              VerticalScrollBarVisibility="Auto">
+                    <TextBox x:Name="ResultTextBox"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             Foreground="#E4E4E7"
+                             FontFamily="Segoe UI"
+                             FontSize="13.5"
+                             TextBlock.LineHeight="20"
+                             Padding="0"/>
+                </ScrollViewer>
+
+                <!-- QR Image Result -->
+                <Border x:Name="QrContainer"
+                        Visibility="Collapsed"
+                        HorizontalAlignment="Center"
+                        Background="White"
+                        CornerRadius="12"
+                        Padding="10"
+                        Margin="0,6,0,6">
+                    <Image x:Name="QrImage" Width="210" Height="210" Stretch="Uniform"/>
+                </Border>
+
+                <!-- Footer Buttons -->
+                <StackPanel x:Name="FooterPanel"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="0,12,0,0">
+                    <Button x:Name="SettingsBtn"
+                            Content="Cài đặt AI"
+                            Visibility="Collapsed"
+                            Cursor="Hand"
+                            Focusable="False"
+                            Padding="12,6"
+                            Margin="0,0,8,0"
+                            Foreground="#93C5FD"
+                            Background="#243B82F6"
+                            BorderThickness="0"
+                            Click="SettingsBtn_Click"/>
+                    <Button x:Name="ReplaceBtn"
+                            Content="Thay thế"
+                            Cursor="Hand"
+                            Focusable="False"
+                            Padding="12,6"
+                            Margin="0,0,8,0"
+                            Foreground="#E4E4E7"
+                            Background="#24FFFFFF"
+                            BorderThickness="0"
+                            Click="ReplaceBtn_Click"/>
+                    <Button x:Name="CopyBtn"
+                            Content="Sao chép"
+                            Cursor="Hand"
+                            Focusable="False"
+                            Padding="14,6"
+                            Foreground="#FFFFFF"
+                            Background="#2563EB"
+                            BorderThickness="0"
+                            Click="CopyBtn_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
