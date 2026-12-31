@@ -1,4 +1,5 @@
 import AppKit
+import SnapPillCore
 
 final class DemoWindowController: NSWindowController {
     var onOpenSettings: (() -> Void)?
@@ -10,7 +11,10 @@ final class DemoWindowController: NSWindowController {
             backing: .buffered,
             defer: false
         )
-        win.title = "SnapPill — Thử nhanh (Highlight bất kỳ dòng nào bên dưới)"
+        win.title = L.t(
+            "SnapPill — Thử nhanh (Highlight bất kỳ dòng nào bên dưới)",
+            "SnapPill — Quick Playground (Highlight any line below)"
+        )
         win.center()
         super.init(window: win)
         setupUI()
@@ -21,10 +25,16 @@ final class DemoWindowController: NSWindowController {
     private func setupUI() {
         guard let contentView = window?.contentView else { return }
 
-        let header = NSTextField(labelWithString: "SnapPill đang chạy trên thanh Menu Bar")
+        let header = NSTextField(labelWithString: L.t(
+            "SnapPill đang chạy trên thanh Menu Bar",
+            "SnapPill is running in your Menu Bar"
+        ))
         header.font = NSFont.systemFont(ofSize: 18, weight: .bold)
 
-        let subtitle = NSTextField(labelWithString: "Hãy dùng chuột BÔI ĐEN thử bất kỳ dòng nào bên dưới (nhớ cấp quyền Accessibility trong System Settings):")
+        let subtitle = NSTextField(labelWithString: L.t(
+            "Hãy dùng chuột BÔI ĐEN thử bất kỳ dòng nào bên dưới (nhớ cấp quyền Accessibility trong System Settings):",
+            "Drag to HIGHLIGHT any line below (enable Accessibility in System Settings -> Privacy & Security):"
+        ))
         subtitle.font = NSFont.systemFont(ofSize: 12.5)
         subtitle.textColor = .secondaryLabelColor
 
@@ -37,8 +47,8 @@ final class DemoWindowController: NSWindowController {
         tv.isSelectable = true
         tv.font = NSFont.systemFont(ofSize: 14)
         tv.textContainerInset = NSSize(width: 12, height: 12)
-        tv.string = """
-1. Dịch Anh → Việt miễn phí (bôi đen câu này):
+        tv.string = L.current == .vietnamese ? """
+1. Dịch miễn phí (bôi đen câu này):
    SnapPill brings a clean, lightweight PopClip experience to macOS & Windows with zero subscriptions.
 
 2. Tính nhanh ngay trên thanh Pill (bôi đen biểu thức):
@@ -52,13 +62,28 @@ final class DemoWindowController: NSWindowController {
 
 5. Mở link nhanh hoặc tạo mã QR:
    https://github.com/hoangquocviet-dev/snappill
+""" : """
+1. Instant Free Translation (highlight this line):
+   Xin chào mọi người, SnapPill là công cụ mã nguồn mở miễn phí cho Windows và macOS.
+
+2. Instant Math right on the Pill (highlight expression):
+   (125,000 * 3) + 45,000
+
+3. Automatic Currency Conversion (highlight price):
+   $29.99    or    2347$    or    5000 JPY
+
+4. Color Swatch Preview & RGB Copy:
+   #6366F1
+
+5. Quick Open Link or Generate QR Code:
+   https://github.com/hoangquocviet-dev/snappill
 """
         scroll.documentView = tv
 
-        let settingsBtn = NSButton(title: "Mở Cài đặt AI / Theme", target: self, action: #selector(openSettingsClicked))
+        let settingsBtn = NSButton(title: L.t("Mở Cài đặt Ngôn ngữ / AI", "Open Language & AI Settings"), target: self, action: #selector(openSettingsClicked))
         settingsBtn.bezelStyle = .rounded
 
-        let closeBtn = NSButton(title: "Thu gọn xuống Menu Bar", target: self, action: #selector(closeClicked))
+        let closeBtn = NSButton(title: L.t("Thu gọn xuống Menu Bar", "Minimize to Menu Bar"), target: self, action: #selector(closeClicked))
         closeBtn.bezelStyle = .rounded
 
         let footer = NSStackView(views: [NSView(), settingsBtn, closeBtn])

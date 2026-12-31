@@ -54,6 +54,7 @@ final class SnapPillCoreTests: XCTestCase {
         var cfg = AppConfig()
         cfg.language = .english
         cfg.theme = .light
+        cfg.targetTranslateLanguage = "ja"
         cfg.aiProvider = .gemini
         cfg.aiModel = "gemini-2.5-flash"
         cfg.aiApiKey = "test-key"
@@ -61,7 +62,11 @@ final class SnapPillCoreTests: XCTestCase {
         ConfigManager.save(cfg, to: tmp)
         let loaded = ConfigManager.load(from: tmp)
         XCTAssertEqual(loaded, cfg)
+        XCTAssertEqual(loaded.targetTranslateLanguage, "ja")
         XCTAssertTrue(loaded.hasConfiguredAi)
+        XCTAssertTrue(ConfigManager.translateLanguages.contains(where: { $0.code == "auto" }))
+        XCTAssertTrue(ConfigManager.translateLanguages.contains(where: { $0.code == "en" }))
+        XCTAssertTrue(ConfigManager.translateLanguages.contains(where: { $0.code == "vi" }))
 
         for preset in ConfigManager.presets {
             XCTAssertFalse(preset.suggestedModels.isEmpty)

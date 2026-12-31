@@ -30,6 +30,7 @@ public partial class SettingsWindow : Window
     {
         LanguageCombo.SelectedIndex = _config.Language == AppLanguage.Vietnamese ? 0 : 1;
         ThemeCombo.SelectedIndex = _config.Theme == AppTheme.Dark ? 0 : 1;
+        PopulateTranslateLanguages(_config.TargetTranslateLanguage);
         EnabledCheck.IsChecked = _config.Enabled;
         StartupCheck.IsChecked = _config.StartWithWindows;
         PreserveClipCheck.IsChecked = _config.PreserveClipboard;
@@ -43,9 +44,61 @@ public partial class SettingsWindow : Window
         ApiKeyBox.Password = _config.AiApiKey;
         CustomPromptBox.Text = _config.CustomSystemPrompt;
 
+        ApplyLocalizedLabels(_config.Language);
+    }
+
+    private void PopulateTranslateLanguages(string? selectedCode)
+    {
+        TranslateLangCombo.ItemsSource = null;
+        TranslateLangCombo.ItemsSource = ConfigManager.TranslateLanguages;
+        TranslateLangCombo.SelectedItem = ConfigManager.GetTranslateLanguage(selectedCode);
+    }
+
+    private void ApplyLocalizedLabels(AppLanguage lang)
+    {
+        L.Current = lang;
+        Title = lang == AppLanguage.Vietnamese ? "SnapPill — Cài đặt" : "SnapPill — Settings";
+        SubtitleText.Text = L.T(
+            "Thanh công cụ nổi mã nguồn mở cho Windows & macOS (MIT)",
+            "Open-source floating selection toolbar for Windows & macOS (MIT)");
+        GeneralHeader.Text = L.T("Cài đặt chung", "General Settings");
+        LangLabel.Text = L.T("Ngôn ngữ ứng dụng", "App Language");
+        ThemeLabel.Text = L.T("Giao diện thanh Pill", "Pill Theme");
+        TranslateLangLabel.Text = L.T("Ngôn ngữ phiên dịch khi bôi đen", "Translate Selected Text To");
+        EnabledCheck.Content = L.T("Bật SnapPill (Phím tắt nhanh: Ctrl + Alt + P)", "Enable SnapPill (Toggle hotkey: Ctrl + Alt + P)");
+        StartupCheck.Content = L.T("Tự khởi động cùng Windows", "Start automatically with Windows");
+        PreserveClipCheck.Content = L.T("Giữ nguyên nội dung Clipboard cũ sau khi đọc vùng bôi đen", "Preserve previous Clipboard text after reading selection");
+        IgnoreFullscreenCheck.Content = L.T("Tự động ẩn khi đang chạy game / ứng dụng toàn màn hình", "Auto-hide during fullscreen games / apps");
+        ExcludedLabel.Text = L.T("Ứng dụng loại trừ (cách nhau bằng dấu phẩy, không gồm .exe)", "Excluded apps (comma-separated process names without .exe)");
+
+        AiHeader.Text = L.T("AI Tùy chọn (Ollama Local hoặc BYOK API Key)", "Optional AI (Local Ollama or BYOK API Key)");
+        AiDesc.Text = L.T(
+            "Dịch nhanh, Copy sạch, Tính toán, Đổi tiền và Mã QR luôn miễn phí không cần API key. Cấu hình mục này để dùng Tóm tắt / Sửa văn / Giải thích bằng AI.",
+            "Quick Translate, Plain Copy, Math, Currency, and QR Code are always free with no API key. Configure below for AI Summarize / Fix / Explain.");
+        ProviderLabel.Text = L.T("Nhà cung cấp AI", "AI Provider");
+        EndpointLabel.Text = L.T("Endpoint URL (tương thích OpenAI)", "Endpoint URL (OpenAI-compatible)");
+        ModelLabel.Text = L.T("Chọn Model (có ghi chú mức tốn token — bấm ↻ để tải thêm từ API)", "Select Model (with token-cost hints — click ↻ to fetch from API)");
+        ApiKeyLabel.Text = L.T("API Key (để trống nếu dùng Ollama)", "API Key (leave blank for local Ollama)");
+        CustomPromptLabel.Text = L.T("Ghi chú thêm cho AI (tuỳ chọn)", "Extra AI Instructions (optional)");
+
         SaveBtn.Content = L.Save;
         CancelBtn.Content = L.Cancel;
         TestAiBtn.Content = L.TestAi;
+
+        // Refresh dropdown display labels in the newly selected language
+        string curTranslateCode = (TranslateLangCombo.SelectedItem as TranslateLanguageOption)?.Code ?? _config.TargetTranslateLanguage;
+        PopulateTranslateLanguages(curTranslateCode);
+        if (ProviderCombo.SelectedItem is AiProviderPreset preset)
+        {
+            PopulateModelList(preset, GetSelectedModelId());
+        }
+    }
+
+    private void LanguageCombo_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (_isInitializing) return;
+        var selectedLang = LanguageCombo.SelectedIndex == 0 ? AppLanguage.Vietnamese : AppLanguage.English;
+        ApplyLocalizedLabels(selectedLang);
     }
 
     private void PopulateModelList(AiProviderPreset preset, string? selectedModelId)
@@ -148,6 +201,7 @@ public partial class SettingsWindow : Window
             Enabled = EnabledCheck.IsChecked == true,
             Language = LanguageCombo.SelectedIndex == 0 ? AppLanguage.Vietnamese : AppLanguage.English,
             Theme = ThemeCombo.SelectedIndex == 0 ? AppTheme.Dark : AppTheme.Light,
+            TargetTranslateLanguage = (TranslateLangCombo.SelectedItem as TranslateLanguageOption)?.Code ?? "auto",
             StartWithWindows = StartupCheck.IsChecked == true,
             PreserveClipboard = PreserveClipCheck.IsChecked == true,
             IgnoreFullscreenApps = IgnoreFullscreenCheck.IsChecked == true,
@@ -193,7 +247,11 @@ public partial class SettingsWindow : Window
         Close();
     }
 
-    private void CancelBtn_Click(object sender, RoutedEventArgs e) => Close();
+    private void CancelBtn_Click(object sender, RoutedEventArgs e)
+    {
+        L.Current = _config.Language;
+        Close();
+    }
 
     private void GithubBtn_Click(object sender, RoutedEventArgs e)
     {

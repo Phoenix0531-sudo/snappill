@@ -17,6 +17,7 @@ public class ConfigManagerTests
                 Enabled = false,
                 Language = AppLanguage.English,
                 Theme = AppTheme.Light,
+                TargetTranslateLanguage = "ja",
                 PreserveClipboard = false,
                 AiProvider = AiProviderKind.Gemini,
                 AiEndpoint = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
@@ -31,12 +32,16 @@ public class ConfigManagerTests
             Assert.False(loaded.Enabled);
             Assert.Equal(AppLanguage.English, loaded.Language);
             Assert.Equal(AppTheme.Light, loaded.Theme);
+            Assert.Equal("ja", loaded.TargetTranslateLanguage);
             Assert.False(loaded.PreserveClipboard);
             Assert.Equal(AiProviderKind.Gemini, loaded.AiProvider);
             Assert.Equal("gemini-2.5-flash", loaded.AiModel);
             Assert.Equal("test-key-123", loaded.AiApiKey);
             Assert.Equal(["KeePass", "Valorant"], loaded.ExcludedProcesses);
             Assert.True(loaded.HasConfiguredAi);
+            Assert.Contains(ConfigManager.TranslateLanguages, l => l.Code == "auto");
+            Assert.Contains(ConfigManager.TranslateLanguages, l => l.Code == "en");
+            Assert.Contains(ConfigManager.TranslateLanguages, l => l.Code == "vi");
         }
         finally
         {

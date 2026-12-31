@@ -5,6 +5,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var config = AppConfig()
     private var statusItem: NSStatusItem?
     private var toggleMenuItem: NSMenuItem?
+    private var demoMenuItem: NSMenuItem?
+    private var settingsMenuItem: NSMenuItem?
+    private var accessMenuItem: NSMenuItem?
+    private var quitMenuItem: NSMenuItem?
     private var monitor: SelectionMonitor?
     private var pillPanel: PillPanel?
     private var resultPanel: ResultPanel?
@@ -69,20 +73,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let demoItem = NSMenuItem(title: L.t("Mở khung thử nhanh", "Open Demo / Test"), action: #selector(openDemo), keyEquivalent: "")
         demoItem.target = self
+        demoMenuItem = demoItem
         menu.addItem(demoItem)
 
         let settingsItem = NSMenuItem(title: L.t("Cài đặt...", "Settings..."), action: #selector(openSettings), keyEquivalent: ",")
         settingsItem.target = self
+        settingsMenuItem = settingsItem
         menu.addItem(settingsItem)
 
         let accessItem = NSMenuItem(title: L.t("Kiểm tra quyền Accessibility", "Check Accessibility Permission"), action: #selector(checkAccessibility), keyEquivalent: "")
         accessItem.target = self
+        accessMenuItem = accessItem
         menu.addItem(accessItem)
 
         menu.addItem(.separator())
 
         let quitItem = NSMenuItem(title: L.t("Thoát SnapPill", "Quit SnapPill"), action: #selector(quitApp), keyEquivalent: "q")
         quitItem.target = self
+        quitMenuItem = quitItem
         menu.addItem(quitItem)
 
         statusItem?.menu = menu
@@ -96,6 +104,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let symbol = config.enabled ? "capsule.fill" : "capsule"
         statusItem?.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "SnapPill")
         toggleMenuItem?.title = toggleTitle()
+        demoMenuItem?.title = L.t("Mở khung thử nhanh", "Open Demo / Test")
+        settingsMenuItem?.title = L.t("Cài đặt...", "Settings...")
+        accessMenuItem?.title = L.t("Kiểm tra quyền Accessibility", "Check Accessibility Permission")
+        quitMenuItem?.title = L.t("Thoát SnapPill", "Quit SnapPill")
     }
 
     private func handlePillCommand(_ kind: PillCommandKind, analysis: SmartAnalysisResult) {
@@ -122,8 +134,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let content = String((analysis.normalizedUrl ?? analysis.cleanText).prefix(1000))
             resultPanel?.showQrResult(title: L.qrCode, content: content, anchorOrigin: anchor, theme: config.theme)
         case .translateFree:
+            let targetPref = config.targetTranslateLanguage
             runAsyncResult(title: L.translate, initialBadge: "FREE", anchor: anchor, canReplace: true) {
-                let res = try await FreeTranslator.translateAuto(text: analysis.cleanText, looksVietnamese: analysis.isVietnamese)
+                let res = try await FreeTranslator.translateAuto(text: analysis.cleanText, looksVietnamese: analysis.isVietnamese, targetPreference: targetPref)
                 return (res.translatedText, res.directionLabel)
             }
         case .aiSummarize:

@@ -10,7 +10,7 @@ public enum AiClient {
         guard config.hasConfiguredAi else {
             throw AiError(message: L.aiNotConfiguredHint)
         }
-        let systemPrompt = buildSystemPrompt(action: action, isVietnamese: isVietnamese, uiLang: config.language, customExtra: config.customSystemPrompt)
+        let systemPrompt = buildSystemPrompt(action: action, isVietnamese: isVietnamese, uiLang: config.language, targetTranslateLang: config.targetTranslateLanguage, customExtra: config.customSystemPrompt)
         return try await sendChatCompletion(config: config, systemPrompt: systemPrompt, userContent: text)
     }
 
@@ -68,14 +68,20 @@ public enum AiClient {
         return !markers.contains(where: { lower.contains($0) })
     }
 
-    private static func buildSystemPrompt(action: AiActionType, isVietnamese: Bool, uiLang: AppLanguage, customExtra: String) -> String {
+    private static func buildSystemPrompt(action: AiActionType, isVietnamese: Bool, uiLang: AppLanguage, targetTranslateLang: String, customExtra: String) -> String {
         let uiOut = uiLang == .vietnamese ? "Vietnamese" : "English"
         var core: String
         switch action {
         case .translate:
-            core = isVietnamese
-                ? "Translate the user's Vietnamese text into natural, idiomatic English. Return ONLY the translated text."
-                : "Translate the user's text into natural, clear Vietnamese. Return ONLY the translated text."
+            let pref = targetTranslateLang.trimmingCharacters(in: .whitespacesAndNewlines)
+            if pref.isEmpty || pref.caseInsensitiveCompare("auto") == .orderedSame {
+                core = isVietnamese
+                    ? "Translate the user's Vietnamese text into natural, idiomatic English. Return ONLY the translated text."
+                    : "Translate the user's text into natural, clear Vietnamese. Return ONLY the translated text."
+            } else {
+                let opt = ConfigManager.translateLanguage(for: pref)
+                core = "Translate the user's text into natural, idiomatic \(opt.englishPromptName). Return ONLY the translated text."
+            }
         case .summarize:
             core = "Summarize the user's text concisely in \(uiOut) using 2-4 crisp bullet points. Return ONLY the summary."
         case .fixGrammar:

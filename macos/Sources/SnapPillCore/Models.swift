@@ -27,6 +27,24 @@ public enum AiActionType {
     case explain
 }
 
+public struct TranslateLanguageOption: Equatable {
+    public let code: String
+    public let labelVi: String
+    public let labelEn: String
+    public let englishPromptName: String
+
+    public init(code: String, labelVi: String, labelEn: String, englishPromptName: String) {
+        self.code = code
+        self.labelVi = labelVi
+        self.labelEn = labelEn
+        self.englishPromptName = englishPromptName
+    }
+
+    public func displayLabel(language: AppLanguage) -> String {
+        language == .vietnamese ? labelVi : labelEn
+    }
+}
+
 public struct ModelOption: Equatable {
     public let id: String
     public let noteVi: String
@@ -57,6 +75,7 @@ public struct AppConfig: Codable, Equatable {
     public var enabled: Bool = true
     public var language: AppLanguage = .vietnamese
     public var theme: AppTheme = .dark
+    public var targetTranslateLanguage: String = "auto"
     public var preserveClipboard: Bool = true
     public var minSelectionChars: Int = 2
     public var maxSelectionChars: Int = 6000

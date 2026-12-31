@@ -5,10 +5,22 @@ final class SettingsWindowController: NSWindowController {
     private var config: AppConfig
     private var modelOptions: [ModelOption] = []
 
+    private let langLabel = NSTextField(labelWithString: "")
+    private let themeLabel = NSTextField(labelWithString: "")
+    private let translateLangLabel = NSTextField(labelWithString: "")
+    private let aiSectionLabel = NSTextField(labelWithString: "")
+    private let providerLabel = NSTextField(labelWithString: "")
+    private let endpointLabel = NSTextField(labelWithString: "")
+    private let modelLabel = NSTextField(labelWithString: "")
+    private let customModelLabel = NSTextField(labelWithString: "")
+    private let apiKeyLabel = NSTextField(labelWithString: "")
+    private let customPromptLabel = NSTextField(labelWithString: "")
+
     private let langPopup = NSPopUpButton()
     private let themePopup = NSPopUpButton()
-    private let enabledCheck = NSButton(checkboxWithTitle: "Bật SnapPill", target: nil, action: nil)
-    private let preserveCheck = NSButton(checkboxWithTitle: "Giữ nguyên Clipboard cũ sau khi đọc vùng bôi đen", target: nil, action: nil)
+    private let translateLangPopup = NSPopUpButton()
+    private let enabledCheck = NSButton(checkboxWithTitle: "", target: nil, action: nil)
+    private let preserveCheck = NSButton(checkboxWithTitle: "", target: nil, action: nil)
     private let providerPopup = NSPopUpButton()
     private let endpointField = NSTextField()
     private let modelPopup = NSPopUpButton()
@@ -16,7 +28,9 @@ final class SettingsWindowController: NSWindowController {
     private let refreshBtn = NSButton(title: "↻", target: nil, action: nil)
     private let apiKeyField = NSSecureTextField()
     private let customPromptField = NSTextField()
-    private let testBtn = NSButton(title: "Kiểm tra AI", target: nil, action: nil)
+    private let testBtn = NSButton(title: "", target: nil, action: nil)
+    private let cancelBtn = NSButton(title: "", target: nil, action: nil)
+    private let saveBtn = NSButton(title: "", target: nil, action: nil)
     private let statusLabel = NSTextField(labelWithString: "")
 
     var onSave: ((AppConfig) -> Void)?
@@ -24,12 +38,11 @@ final class SettingsWindowController: NSWindowController {
     init(config: AppConfig) {
         self.config = config
         let win = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 540, height: 560),
+            contentRect: NSRect(x: 0, y: 0, width: 540, height: 610),
             styleMask: [.titled, .closable],
             backing: .buffered,
             defer: false
         )
-        win.title = "SnapPill — Settings"
         win.center()
         super.init(window: win)
         setupUI()
@@ -42,6 +55,9 @@ final class SettingsWindowController: NSWindowController {
         guard let contentView = window?.contentView else { return }
 
         langPopup.addItems(withTitles: ["Tiếng Việt", "English"])
+        langPopup.target = self
+        langPopup.action = #selector(languageChanged)
+
         themePopup.addItems(withTitles: ["Dark", "Light"])
         providerPopup.addItems(withTitles: ConfigManager.presets.map { $0.displayName })
         providerPopup.target = self
@@ -59,11 +75,16 @@ final class SettingsWindowController: NSWindowController {
         statusLabel.textColor = .secondaryLabelColor
         statusLabel.lineBreakMode = .byTruncatingTail
 
-        let cancelBtn = NSButton(title: L.cancel, target: self, action: #selector(cancelClicked))
         cancelBtn.bezelStyle = .rounded
-        let saveBtn = NSButton(title: L.save, target: self, action: #selector(saveClicked))
+        cancelBtn.target = self
+        cancelBtn.action = #selector(cancelClicked)
+
         saveBtn.bezelStyle = .rounded
         saveBtn.keyEquivalent = "\r"
+        saveBtn.target = self
+        saveBtn.action = #selector(saveClicked)
+
+        aiSectionLabel.font = NSFont.systemFont(ofSize: 13.5, weight: .semibold)
 
         let modelRow = NSStackView(views: [modelPopup, refreshBtn])
         modelRow.orientation = .horizontal
@@ -78,24 +99,25 @@ final class SettingsWindowController: NSWindowController {
         footer.spacing = 8
 
         let stack = NSStackView(views: [
-            makeRow("Ngôn ngữ giao diện:", langPopup),
-            makeRow("Giao diện thanh Pill:", themePopup),
+            makeRow(langLabel, langPopup),
+            makeRow(themeLabel, themePopup),
+            makeRow(translateLangLabel, translateLangPopup),
             enabledCheck,
             preserveCheck,
-            makeSectionTitle("AI Tùy chọn (Ollama Local hoặc BYOK API Key)"),
-            makeRow("Nhà cung cấp AI:", providerPopup),
-            makeRow("Endpoint URL:", endpointField),
-            makeRow("Chọn Model (có ghi chú mức tốn token):", modelRow),
-            makeRow("Custom Model ID (chỉ dùng cho Custom):", customModelField),
-            makeRow("API Key (để trống nếu dùng Ollama):", apiKeyField),
-            makeRow("Ghi chú thêm cho AI (tuỳ chọn):", customPromptField),
+            aiSectionLabel,
+            makeRow(providerLabel, providerPopup),
+            makeRow(endpointLabel, endpointField),
+            makeRow(modelLabel, modelRow),
+            makeRow(customModelLabel, customModelField),
+            makeRow(apiKeyLabel, apiKeyField),
+            makeRow(customPromptLabel, customPromptField),
             testRow,
             footer
         ])
         stack.orientation = .vertical
         stack.alignment = .leading
-        stack.spacing = 10
-        stack.edgeInsets = NSEdgeInsets(top: 18, left: 20, bottom: 18, right: 20)
+        stack.spacing = 9
+        stack.edgeInsets = NSEdgeInsets(top: 16, left: 20, bottom: 16, right: 20)
         stack.translatesAutoresizingMaskIntoConstraints = false
 
         contentView.addSubview(stack)
@@ -110,24 +132,18 @@ final class SettingsWindowController: NSWindowController {
             customPromptField.widthAnchor.constraint(equalToConstant: 490),
             customModelField.widthAnchor.constraint(equalToConstant: 490),
             modelRow.widthAnchor.constraint(equalToConstant: 490),
-            providerPopup.widthAnchor.constraint(equalToConstant: 490)
+            providerPopup.widthAnchor.constraint(equalToConstant: 490),
+            translateLangPopup.widthAnchor.constraint(equalToConstant: 490)
         ])
     }
 
-    private func makeSectionTitle(_ title: String) -> NSTextField {
-        let lbl = NSTextField(labelWithString: title)
-        lbl.font = NSFont.systemFont(ofSize: 13.5, weight: .semibold)
-        return lbl
-    }
-
-    private func makeRow(_ label: String, _ control: NSView) -> NSView {
-        let lbl = NSTextField(labelWithString: label)
+    private func makeRow(_ lbl: NSTextField, _ control: NSView) -> NSView {
         lbl.font = NSFont.systemFont(ofSize: 12)
         lbl.textColor = .secondaryLabelColor
         let v = NSStackView(views: [lbl, control])
         v.orientation = .vertical
         v.alignment = .leading
-        v.spacing = 4
+        v.spacing = 3
         return v
     }
 
@@ -143,17 +159,44 @@ final class SettingsWindowController: NSWindowController {
         apiKeyField.stringValue = config.aiApiKey
         customPromptField.stringValue = config.customSystemPrompt
 
-        let preset = ConfigManager.presets[idx]
-        populateModels(preset: preset, selectedId: config.aiModel)
+        applyLocalizedLabels(config.language, selectedTranslateCode: config.targetTranslateLanguage, selectedModelId: config.aiModel)
     }
 
-    private func populateModels(preset: AiProviderPreset, selectedId: String) {
+    private func applyLocalizedLabels(_ lang: AppLanguage, selectedTranslateCode: String, selectedModelId: String) {
+        L.current = lang
+        window?.title = lang == .vietnamese ? "SnapPill — Cài đặt" : "SnapPill — Settings"
+        langLabel.stringValue = L.t("Ngôn ngữ ứng dụng:", "App Language:")
+        themeLabel.stringValue = L.t("Giao diện thanh Pill:", "Pill Theme:")
+        translateLangLabel.stringValue = L.t("Ngôn ngữ phiên dịch khi bôi đen:", "Translate Selected Text To:")
+        enabledCheck.title = L.t("Bật SnapPill", "Enable SnapPill")
+        preserveCheck.title = L.t("Giữ nguyên Clipboard cũ sau khi đọc vùng bôi đen", "Preserve previous Clipboard after reading selection")
+        aiSectionLabel.stringValue = L.t("AI Tùy chọn (Ollama Local hoặc BYOK API Key)", "Optional AI (Local Ollama or BYOK API Key)")
+        providerLabel.stringValue = L.t("Nhà cung cấp AI:", "AI Provider:")
+        endpointLabel.stringValue = L.t("Endpoint URL:", "Endpoint URL:")
+        modelLabel.stringValue = L.t("Chọn Model (có ghi chú mức tốn token — bấm ↻ tải thêm):", "Select Model (with token-cost hints — click ↻ to fetch):")
+        customModelLabel.stringValue = L.t("Custom Model ID (chỉ dùng cho Custom):", "Custom Model ID (for Custom provider):")
+        apiKeyLabel.stringValue = L.t("API Key (để trống nếu dùng Ollama):", "API Key (leave blank for Ollama):")
+        customPromptLabel.stringValue = L.t("Ghi chú thêm cho AI (tuỳ chọn):", "Extra AI Instructions (optional):")
+        testBtn.title = L.testAi
+        cancelBtn.title = L.cancel
+        saveBtn.title = L.save
+
+        translateLangPopup.removeAllItems()
+        translateLangPopup.addItems(withTitles: ConfigManager.translateLanguages.map { $0.displayLabel(language: lang) })
+        let tIdx = ConfigManager.translateLanguages.firstIndex(where: { $0.code.caseInsensitiveCompare(selectedTranslateCode) == .orderedSame }) ?? 0
+        translateLangPopup.selectItem(at: tIdx)
+
+        let preset = ConfigManager.presets[max(0, providerPopup.indexOfSelectedItem)]
+        populateModels(preset: preset, selectedId: selectedModelId, language: lang)
+    }
+
+    private func populateModels(preset: AiProviderPreset, selectedId: String, language: AppLanguage) {
         modelOptions = preset.suggestedModels
         if !selectedId.isEmpty && !modelOptions.contains(where: { $0.id.caseInsensitiveCompare(selectedId) == .orderedSame }) {
             modelOptions.insert(ModelOption(id: selectedId, noteVi: "Đã lưu", noteEn: "Saved"), at: 0)
         }
         modelPopup.removeAllItems()
-        modelPopup.addItems(withTitles: modelOptions.map { $0.displayLabel(language: config.language) })
+        modelPopup.addItems(withTitles: modelOptions.map { $0.displayLabel(language: language) })
         let matchIdx = modelOptions.firstIndex(where: { $0.id.caseInsensitiveCompare(selectedId) == .orderedSame }) ?? 0
         modelPopup.selectItem(at: matchIdx)
 
@@ -162,10 +205,26 @@ final class SettingsWindowController: NSWindowController {
         customModelField.stringValue = isCustom ? selectedId : ""
     }
 
+    private func currentSelectedModelId() -> String {
+        let preset = ConfigManager.presets[max(0, providerPopup.indexOfSelectedItem)]
+        if preset.kind == .custom {
+            let custom = customModelField.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !custom.isEmpty { return custom }
+        }
+        let mIdx = max(0, min(modelPopup.indexOfSelectedItem, modelOptions.count - 1))
+        return modelOptions.isEmpty ? preset.defaultModel : modelOptions[mIdx].id
+    }
+
+    private func currentSelectedTranslateCode() -> String {
+        let idx = max(0, min(translateLangPopup.indexOfSelectedItem, ConfigManager.translateLanguages.count - 1))
+        return ConfigManager.translateLanguages[idx].code
+    }
+
     private func buildDraftConfig() -> AppConfig {
         var draft = config
         draft.language = langPopup.indexOfSelectedItem == 0 ? .vietnamese : .english
         draft.theme = themePopup.indexOfSelectedItem == 0 ? .dark : .light
+        draft.targetTranslateLanguage = currentSelectedTranslateCode()
         draft.enabled = enabledCheck.state == .on
         draft.preserveClipboard = preserveCheck.state == .on
 
@@ -174,20 +233,20 @@ final class SettingsWindowController: NSWindowController {
         draft.aiEndpoint = endpointField.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
         draft.aiApiKey = apiKeyField.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
         draft.customSystemPrompt = customPromptField.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        if preset.kind == .custom, !customModelField.stringValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            draft.aiModel = customModelField.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
-        } else {
-            let mIdx = max(0, min(modelPopup.indexOfSelectedItem, modelOptions.count - 1))
-            draft.aiModel = modelOptions.isEmpty ? preset.defaultModel : modelOptions[mIdx].id
-        }
+        draft.aiModel = currentSelectedModelId()
         return draft
     }
 
+    @objc private func languageChanged() {
+        let lang: AppLanguage = langPopup.indexOfSelectedItem == 0 ? .vietnamese : .english
+        applyLocalizedLabels(lang, selectedTranslateCode: currentSelectedTranslateCode(), selectedModelId: currentSelectedModelId())
+    }
+
     @objc private func providerChanged() {
+        let lang: AppLanguage = langPopup.indexOfSelectedItem == 0 ? .vietnamese : .english
         let preset = ConfigManager.presets[max(0, providerPopup.indexOfSelectedItem)]
         endpointField.stringValue = preset.defaultEndpoint
-        populateModels(preset: preset, selectedId: preset.defaultModel)
+        populateModels(preset: preset, selectedId: preset.defaultModel, language: lang)
     }
 
     @objc private func refreshModelsClicked() {
@@ -246,6 +305,7 @@ final class SettingsWindowController: NSWindowController {
     }
 
     @objc private func cancelClicked() {
+        L.current = config.language
         close()
     }
 }

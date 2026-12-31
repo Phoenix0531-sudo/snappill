@@ -24,6 +24,9 @@ public partial class App : System.Windows.Application
     private DemoWindow? _demoWindow;
     private Forms.NotifyIcon? _trayIcon;
     private Forms.ToolStripMenuItem? _toggleMenuItem;
+    private Forms.ToolStripMenuItem? _demoMenuItem;
+    private Forms.ToolStripMenuItem? _settingsMenuItem;
+    private Forms.ToolStripMenuItem? _exitMenuItem;
     private HwndSource? _hotkeyHwndSource;
     private IntPtr _lastSourceWindow = IntPtr.Zero;
     private CancellationTokenSource? _activeTaskCts;
@@ -152,7 +155,11 @@ public partial class App : System.Windows.Application
             case PillCommandKind.TranslateFree:
                 await RunAsyncResult(L.Translate, "FREE", anchorLeft, anchorTop, canReplace: true, async ct =>
                 {
-                    var (translated, dir) = await FreeTranslator.TranslateAutoAsync(analysis.CleanText, analysis.IsVietnamese, ct);
+                    var (translated, dir) = await FreeTranslator.TranslateAutoAsync(
+                        analysis.CleanText,
+                        analysis.IsVietnamese,
+                        _config.TargetTranslateLanguage,
+                        ct);
                     return (translated, dir, false);
                 });
                 return;
@@ -239,20 +246,20 @@ public partial class App : System.Windows.Application
         _toggleMenuItem = new Forms.ToolStripMenuItem(_config.Enabled ? L.TrayEnable : L.TrayDisabled);
         _toggleMenuItem.Click += (_, _) => ToggleEnabled();
 
-        var demoItem = new Forms.ToolStripMenuItem(L.TrayDemo);
-        demoItem.Click += (_, _) => ShowDemoWindow();
+        _demoMenuItem = new Forms.ToolStripMenuItem(L.TrayDemo);
+        _demoMenuItem.Click += (_, _) => ShowDemoWindow();
 
-        var settingsItem = new Forms.ToolStripMenuItem(L.TraySettings);
-        settingsItem.Click += (_, _) => ShowSettings();
+        _settingsMenuItem = new Forms.ToolStripMenuItem(L.TraySettings);
+        _settingsMenuItem.Click += (_, _) => ShowSettings();
 
-        var exitItem = new Forms.ToolStripMenuItem(L.TrayExit);
-        exitItem.Click += (_, _) => ExitApp();
+        _exitMenuItem = new Forms.ToolStripMenuItem(L.TrayExit);
+        _exitMenuItem.Click += (_, _) => ExitApp();
 
         menu.Items.Add(_toggleMenuItem);
-        menu.Items.Add(demoItem);
-        menu.Items.Add(settingsItem);
+        menu.Items.Add(_demoMenuItem);
+        menu.Items.Add(_settingsMenuItem);
         menu.Items.Add(new Forms.ToolStripSeparator());
-        menu.Items.Add(exitItem);
+        menu.Items.Add(_exitMenuItem);
 
         _trayIcon.ContextMenuStrip = menu;
         _trayIcon.DoubleClick += (_, _) => ShowSettings();
@@ -279,9 +286,15 @@ public partial class App : System.Windows.Application
             _trayIcon.Icon = CreateProgrammaticTrayIcon(_config.Enabled);
         }
         if (_toggleMenuItem != null)
-        {
             _toggleMenuItem.Text = _config.Enabled ? L.TrayEnable : L.TrayDisabled;
-        }
+        if (_demoMenuItem != null)
+            _demoMenuItem.Text = L.TrayDemo;
+        if (_settingsMenuItem != null)
+            _settingsMenuItem.Text = L.TraySettings;
+        if (_exitMenuItem != null)
+            _exitMenuItem.Text = L.TrayExit;
+        if (_demoWindow is { IsVisible: true })
+            _demoWindow.ApplyLocalization();
     }
 
     private void ShowSettings()

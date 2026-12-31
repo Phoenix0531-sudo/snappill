@@ -16,8 +16,8 @@
         </Grid.RowDefinitions>
 
         <StackPanel Margin="0,0,0,14">
-            <TextBlock Text="SnapPill đang chạy ngầm ở khay hệ thống" FontSize="19" FontWeight="Bold" Foreground="#FFFFFF"/>
-            <TextBlock Text="Hãy dùng chuột BÔI ĐEN thử bất kỳ dòng nào bên dưới để thấy thanh Pill bật lên ngay lập tức:"
+            <TextBlock x:Name="DemoHeaderText" Text="SnapPill đang chạy ngầm ở khay hệ thống" FontSize="19" FontWeight="Bold" Foreground="#FFFFFF"/>
+            <TextBlock x:Name="DemoSubtitleText" Text="Hãy dùng chuột BÔI ĐEN thử bất kỳ dòng nào bên dưới để thấy thanh Pill bật lên ngay lập tức:"
                        FontSize="13" Foreground="#A1A1AA" Margin="0,4,0,0"/>
         </StackPanel>
 
@@ -37,9 +37,9 @@
         </Border>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-            <Button Content="Mở Cài đặt AI / Theme" Padding="14,8" Margin="0,0,8,0" Cursor="Hand"
+            <Button x:Name="DemoSettingsBtn" Content="Mở Cài đặt AI / Theme" Padding="14,8" Margin="0,0,8,0" Cursor="Hand"
                     Background="#27272A" Foreground="#E4E4E7" BorderThickness="0" Click="OpenSettings_Click"/>
-            <Button Content="Thu nhỏ xuống khay hệ thống" Padding="16,8" Cursor="Hand"
+            <Button x:Name="DemoCloseBtn" Content="Thu nhỏ xuống khay hệ thống" Padding="16,8" Cursor="Hand"
                     Background="#2563EB" Foreground="#FFFFFF" FontWeight="SemiBold" BorderThickness="0" Click="Close_Click"/>
         </StackPanel>
     </Grid>

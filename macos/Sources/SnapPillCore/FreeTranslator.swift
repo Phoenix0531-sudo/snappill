@@ -16,14 +16,24 @@ public enum FreeTranslator {
         }
     }
 
-    public static func translateAuto(text: String, looksVietnamese: Bool) async throws -> TranslationResult {
-        let targetLang = looksVietnamese ? "en" : "vi"
-        let dirLabel = looksVietnamese ? "VI → EN" : "AUTO → VI"
+    public static func translateAuto(text: String, looksVietnamese: Bool, targetPreference: String = "auto") async throws -> TranslationResult {
+        let trimmedPref = targetPreference.trimmingCharacters(in: .whitespacesAndNewlines)
+        let targetLang: String
+        let dirLabel: String
+        let sourceHint = looksVietnamese ? "vi" : "en"
+
+        if trimmedPref.isEmpty || trimmedPref.caseInsensitiveCompare("auto") == .orderedSame {
+            targetLang = looksVietnamese ? "en" : "vi"
+            dirLabel = looksVietnamese ? "VI → EN" : "AUTO → VI"
+        } else {
+            targetLang = trimmedPref
+            dirLabel = "AUTO → \(trimmedPref.uppercased())"
+        }
 
         if let gtx = await tryGoogleGtx(text: text, targetLang: targetLang), !gtx.isEmpty {
             return TranslationResult(translatedText: gtx.trimmingCharacters(in: .whitespacesAndNewlines), directionLabel: dirLabel)
         }
-        if let mm = await tryMyMemory(text: text, sourceLang: looksVietnamese ? "vi" : "en", targetLang: targetLang), !mm.isEmpty {
+        if let mm = await tryMyMemory(text: text, sourceLang: sourceHint, targetLang: targetLang), !mm.isEmpty {
             return TranslationResult(translatedText: mm.trimmingCharacters(in: .whitespacesAndNewlines), directionLabel: dirLabel)
         }
         throw TranslationError.unavailable

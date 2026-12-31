@@ -51,7 +51,8 @@ Vào mục **[Releases](https://github.com/hoangquocviet-dev/snappill/releases)*
 - **Trên Windows:** Nhấp đúp mở `SnapPill.exe`. Lần đầu Windows SmartScreen hiện bảng cảnh báo xanh (do app mã nguồn mở cá nhân chưa mua chứng chỉ ký số) -> bấm **More info** -> **Run anyway**. Phím tắt bật/tắt nhanh: `Ctrl + Alt + P`.
 - **Trên macOS:** Lần đầu mở `SnapPill.app`, nếu macOS chặn app chưa ký Apple Developer -> vào **System Settings -> Privacy & Security -> Open Anyway**. Sau đó bật quyền trong **Privacy & Security -> Accessibility -> SnapPill** để app đọc được đoạn chữ bạn bôi đen ở mọi ứng dụng.
 - Mở **Cài đặt (Settings)** từ khay hệ thống / thanh Menu Bar để tùy chỉnh:
-  - Ngôn ngữ: **Tiếng Việt** / **English** · Giao diện: **Dark** / **Light**
+  - **Ngôn ngữ ứng dụng:** **Tiếng Việt** / **English** (đổi toàn bộ giao diện ngay lập tức) · **Giao diện:** **Dark** / **Light**
+  - **Ngôn ngữ phiên dịch khi bôi đen:** Tự động (`Anh ↔ Việt`) hoặc chọn đích cố định (**Tiếng Việt, English, Nhật, Hàn, Trung, Pháp, Đức, Tây Ban Nha**)
   - *(Tùy chọn)* **AI (Ollama Local hoặc BYOK API Key):** Chọn nhà cung cấp (**Ollama**, **Google Gemini**, **OpenAI**, **DeepSeek**, **OpenRouter**), chọn model có sẵn ghi chú mức tốn token `(Tiết kiệm nhất · Vừa vừa · Mạnh nhất)`, dán API key (nếu dùng cloud) -> bấm **Kiểm tra AI** -> **Lưu cài đặt**. Các tính năng **Dịch nhanh, Copy sạch, Tính toán, Đổi tiền, Xem màu, Mở link, Mã QR** luôn miễn phí 100% không cần API key.
 
 ### Bước 3: Thực hiện (Bôi đen là dùng ngay!)

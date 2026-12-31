@@ -41,7 +41,7 @@ public sealed class AppConfig
     public bool IgnoreFullscreenApps { get; set; } = true;
     public int MinSelectionChars { get; set; } = 2;
     public int MaxSelectionChars { get; set; } = 6000;
-    public string TargetTranslateLanguage { get; set; } = "vi";
+    public string TargetTranslateLanguage { get; set; } = "auto";
 
     // AI BYOK / Local Ollama settings
     public AiProviderKind AiProvider { get; set; } = AiProviderKind.Ollama;
@@ -67,6 +67,16 @@ public sealed class AppConfig
         AiProvider == AiProviderKind.Ollama
             ? !string.IsNullOrWhiteSpace(AiEndpoint) && !string.IsNullOrWhiteSpace(AiModel)
             : !string.IsNullOrWhiteSpace(AiApiKey) && !string.IsNullOrWhiteSpace(AiEndpoint) && !string.IsNullOrWhiteSpace(AiModel);
+}
+
+public sealed record TranslateLanguageOption(
+    string Code,
+    string LabelVi,
+    string LabelEn,
+    string EnglishPromptName)
+{
+    public string DisplayLabel => L.Current == AppLanguage.Vietnamese ? LabelVi : LabelEn;
+    public override string ToString() => DisplayLabel;
 }
 
 public sealed record ModelOption(

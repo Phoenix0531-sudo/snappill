@@ -42,13 +42,16 @@
                             </Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,8,0">
                                 <TextBlock x:Name="LangLabel" Text="Ngôn ngữ giao diện" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
-                                <ComboBox x:Name="LanguageCombo" Height="32"/>
+                                <ComboBox x:Name="LanguageCombo" Height="32" SelectionChanged="LanguageCombo_SelectionChanged"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Margin="8,0,0,0">
                                 <TextBlock x:Name="ThemeLabel" Text="Giao diện thanh Pill" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
                                 <ComboBox x:Name="ThemeCombo" Height="32"/>
                             </StackPanel>
                         </Grid>
+
+                        <TextBlock x:Name="TranslateLangLabel" Text="Ngôn ngữ phiên dịch khi bôi đen" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="TranslateLangCombo" Height="32" Margin="0,0,0,10"/>
 
                         <CheckBox x:Name="EnabledCheck" Content="Bật SnapPill (Phím tắt nhanh: Ctrl + Alt + P)" Foreground="#E4E4E7" Margin="0,4,0,6"/>
                         <CheckBox x:Name="StartupCheck" Content="Tự khởi động cùng Windows" Foreground="#E4E4E7" Margin="0,0,0,6"/>

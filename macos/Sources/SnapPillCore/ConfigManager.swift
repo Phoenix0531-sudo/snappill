@@ -1,6 +1,22 @@
 import Foundation
 
 public enum ConfigManager {
+    public static let translateLanguages: [TranslateLanguageOption] = [
+        TranslateLanguageOption(code: "auto", labelVi: "Tự động (Anh ↔ Việt)", labelEn: "Auto (English ↔ Vietnamese)", englishPromptName: "Auto"),
+        TranslateLanguageOption(code: "vi", labelVi: "Tiếng Việt (Vietnamese)", labelEn: "Vietnamese (Tiếng Việt)", englishPromptName: "Vietnamese"),
+        TranslateLanguageOption(code: "en", labelVi: "Tiếng Anh (English)", labelEn: "English", englishPromptName: "English"),
+        TranslateLanguageOption(code: "ja", labelVi: "Tiếng Nhật (Japanese)", labelEn: "Japanese (日本語)", englishPromptName: "Japanese"),
+        TranslateLanguageOption(code: "ko", labelVi: "Tiếng Hàn (Korean)", labelEn: "Korean (한국어)", englishPromptName: "Korean"),
+        TranslateLanguageOption(code: "zh-CN", labelVi: "Tiếng Trung (Chinese)", labelEn: "Chinese Simplified (简体中文)", englishPromptName: "Simplified Chinese"),
+        TranslateLanguageOption(code: "fr", labelVi: "Tiếng Pháp (French)", labelEn: "French (Français)", englishPromptName: "French"),
+        TranslateLanguageOption(code: "de", labelVi: "Tiếng Đức (German)", labelEn: "German (Deutsch)", englishPromptName: "German"),
+        TranslateLanguageOption(code: "es", labelVi: "Tiếng Tây Ban Nha (Spanish)", labelEn: "Spanish (Español)", englishPromptName: "Spanish")
+    ]
+
+    public static func translateLanguage(for code: String) -> TranslateLanguageOption {
+        translateLanguages.first(where: { $0.code.caseInsensitiveCompare(code) == .orderedSame }) ?? translateLanguages[0]
+    }
+
     public static let presets: [AiProviderPreset] = [
         AiProviderPreset(
             kind: .ollama,

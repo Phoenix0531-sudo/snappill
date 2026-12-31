@@ -18,13 +18,29 @@ public static class FreeTranslator
     public static async Task<(string TranslatedText, string DirectionLabel)> TranslateAutoAsync(
         string text,
         bool looksVietnamese,
+        string targetPreference = "auto",
         CancellationToken ct = default)
     {
-        string targetLang = looksVietnamese ? "en" : "vi";
-        string dirLabel = looksVietnamese ? "VI → EN" : "AUTO → VI";
+        string targetLang;
+        string dirLabel;
+        string sourceHint;
+
+        if (string.IsNullOrWhiteSpace(targetPreference) ||
+            string.Equals(targetPreference, "auto", StringComparison.OrdinalIgnoreCase))
+        {
+            targetLang = looksVietnamese ? "en" : "vi";
+            dirLabel = looksVietnamese ? "VI → EN" : "AUTO → VI";
+            sourceHint = looksVietnamese ? "vi" : "en";
+        }
+        else
+        {
+            targetLang = targetPreference.Trim();
+            dirLabel = $"AUTO → {targetLang.ToUpperInvariant()}";
+            sourceHint = looksVietnamese ? "vi" : "en";
+        }
 
         string? result = await TryGoogleGtxAsync(text, targetLang, ct)
-                         ?? await TryMyMemoryAsync(text, looksVietnamese ? "vi" : "en", targetLang, ct);
+                         ?? await TryMyMemoryAsync(text, sourceHint, targetLang, ct);
 
         if (string.IsNullOrWhiteSpace(result))
         {

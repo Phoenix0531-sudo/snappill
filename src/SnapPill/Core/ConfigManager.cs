@@ -16,6 +16,23 @@ public static class ConfigManager
         Converters = { new JsonStringEnumConverter() }
     };
 
+    public static readonly IReadOnlyList<TranslateLanguageOption> TranslateLanguages =
+    [
+        new("auto", "Tự động (Anh ↔ Việt)", "Auto (English ↔ Vietnamese)", "Auto"),
+        new("vi", "Tiếng Việt (Vietnamese)", "Vietnamese (Tiếng Việt)", "Vietnamese"),
+        new("en", "Tiếng Anh (English)", "English", "English"),
+        new("ja", "Tiếng Nhật (Japanese)", "Japanese (日本語)", "Japanese"),
+        new("ko", "Tiếng Hàn (Korean)", "Korean (한국어)", "Korean"),
+        new("zh-CN", "Tiếng Trung (Chinese)", "Chinese Simplified (简体中文)", "Simplified Chinese"),
+        new("fr", "Tiếng Pháp (French)", "French (Français)", "French"),
+        new("de", "Tiếng Đức (German)", "German (Deutsch)", "German"),
+        new("es", "Tiếng Tây Ban Nha (Spanish)", "Spanish (Español)", "Spanish")
+    ];
+
+    public static TranslateLanguageOption GetTranslateLanguage(string? code) =>
+        TranslateLanguages.FirstOrDefault(l => string.Equals(l.Code, code, StringComparison.OrdinalIgnoreCase))
+        ?? TranslateLanguages[0];
+
     public static readonly IReadOnlyList<AiProviderPreset> Presets =
     [
         new(

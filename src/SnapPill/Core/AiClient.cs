@@ -24,7 +24,7 @@ public static class AiClient
             throw new InvalidOperationException(L.AiNotConfiguredHint);
         }
 
-        string systemPrompt = BuildSystemPrompt(action, isVietnamese, config.Language, config.CustomSystemPrompt);
+        string systemPrompt = BuildSystemPrompt(action, isVietnamese, config.Language, config.TargetTranslateLanguage, config.CustomSystemPrompt);
         return await SendChatCompletionAsync(config, systemPrompt, text, ct);
     }
 
@@ -88,14 +88,12 @@ public static class AiClient
         return !nonChatMarkers.Any(lower.Contains);
     }
 
-    private static string BuildSystemPrompt(AiActionType action, bool isVietnamese, AppLanguage uiLang, string customExtra)
+    private static string BuildSystemPrompt(AiActionType action, bool isVietnamese, AppLanguage uiLang, string targetTranslateLang, string customExtra)
     {
         string uiOutputLang = uiLang == AppLanguage.Vietnamese ? "Vietnamese" : "English";
         string core = action switch
         {
-            AiActionType.Translate => isVietnamese
-                ? "Translate the user's Vietnamese text into natural, idiomatic English. Return ONLY the translated text with no extra commentary."
-                : "Translate the user's text into natural, clear Vietnamese. Return ONLY the translated text with no extra commentary.",
+            AiActionType.Translate => BuildTranslatePrompt(isVietnamese, targetTranslateLang),
             AiActionType.Summarize =>
                 $"Summarize the user's text concisely in {uiOutputLang} using 2-4 crisp bullet points. Return ONLY the summary.",
             AiActionType.FixGrammar =>
@@ -112,6 +110,19 @@ public static class AiClient
             core += "\nAdditional user preference: " + customExtra.Trim();
         }
         return core;
+    }
+
+    private static string BuildTranslatePrompt(bool isVietnamese, string targetTranslateLang)
+    {
+        if (string.IsNullOrWhiteSpace(targetTranslateLang) ||
+            string.Equals(targetTranslateLang, "auto", StringComparison.OrdinalIgnoreCase))
+        {
+            return isVietnamese
+                ? "Translate the user's Vietnamese text into natural, idiomatic English. Return ONLY the translated text with no extra commentary."
+                : "Translate the user's text into natural, clear Vietnamese. Return ONLY the translated text with no extra commentary.";
+        }
+        var opt = ConfigManager.GetTranslateLanguage(targetTranslateLang);
+        return $"Translate the user's text into natural, idiomatic {opt.EnglishPromptName}. Return ONLY the translated text with no extra commentary.";
     }
 
     private static async Task<string> SendChatCompletionAsync(
