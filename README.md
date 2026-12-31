@@ -1,14 +1,14 @@
-# SnapPill — PopClip & Smart AI Pill cho Windows 10/11
+# SnapPill — PopClip & Smart AI Pill cho Windows & macOS
 
 > **Miễn phí 100% · Mã nguồn mở (MIT) · Không thu phí tháng · Không tracking**  
-> Bôi đen văn bản ở bất kỳ ứng dụng Windows nào (Chrome, Edge, VS Code, Word, PDF, Notepad) — thanh công cụ nổi kiểu PopClip bật lên ngay trên con trỏ mà **không làm mất vùng chọn**.
+> Bôi đen văn bản ở bất kỳ ứng dụng nào trên **Windows 10/11** và **macOS 13+** (Chrome, Safari, Edge, VS Code, Word, PDF, Notes...) — thanh công cụ nổi kiểu PopClip bật lên ngay trên con trỏ mà **không làm mất vùng chọn**.
 
 <p align="center">
   <img src="assets/snappill-preview.gif" alt="SnapPill Demo Preview" width="760" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/hoangquocviet-dev/snappill/releases"><strong>Tải SnapPill.exe (Windows 10/11 64-bit)</strong></a> ·
+  <a href="https://github.com/hoangquocviet-dev/snappill/releases"><strong>Tải bản Windows &amp; macOS (Releases)</strong></a> ·
   <a href="https://github.com/hoangquocviet-dev/snappill/releases/download/v1.0.0/snappill-guide.mp4"><strong>Xem Video Hướng Dẫn Đầy Đủ (MP4 HD)</strong></a> ·
   <a href="#huong-dan-tai-setup-va-thuc-hien"><strong>Hướng dẫn 3 bước</strong></a>
 </p>
@@ -35,23 +35,17 @@
 <a id="huong-dan-tai-setup-va-thuc-hien"></a>
 ## Hướng dẫn 3 bước: Tải -> Setup -> Thực hiện
 
-### Bước 1: Tải về (1 file duy nhất, không cần cài đặt)
-1. Vào mục **[Releases](https://github.com/hoangquocviet-dev/snappill/releases)** trên GitHub.
-2. Tải file **`SnapPill.exe`** (hoặc gói nén `SnapPill-Windows-x64.zip`).
-3. Không cần cài đặt, không cần cài thêm Python hay .NET Runtime.
+### Bước 1: Tải về (Chạy ngay, không cần cài runtime)
+Vào mục **[Releases](https://github.com/hoangquocviet-dev/snappill/releases)** trên GitHub và chọn đúng bản máy bạn:
+- **Windows 10/11 (64-bit):** Tải 1 file duy nhất **`SnapPill.exe`** (hoặc `SnapPill-Windows-x64.zip`).
+- **macOS 13+ (Apple Silicon M1/M2/M3/M4 & Intel):** Tải **`SnapPill-macOS.zip`**, giải nén và kéo `SnapPill.app` vào thư mục **Applications**.
 
 ### Bước 2: Mở & Setup trong 10 giây
-1. Nhấp đúp mở **`SnapPill.exe`**.
-   - *Lưu ý Windows SmartScreen:* Vì ứng dụng mã nguồn mở cá nhân chưa mua chứng chỉ ký số thương mại, lần đầu mở Windows có thể hiện bảng cảnh báo xanh -> bấm **More info (Thông tin thêm)** -> **Run anyway (Vẫn chạy)**.
-2. Lần đầu chạy, SnapPill sẽ mở sẵn khung **Thử nhanh (Demo)** và thu gọn icon ở **khay hệ thống (System Tray)** góc dưới phải màn hình.
-3. Nhấp chuột phải vào icon SnapPill dưới khay hệ thống -> chọn **Cài đặt...** để tùy chỉnh:
-   - Ngôn ngữ giao diện: **Tiếng Việt** / **English**
-   - Giao diện thanh Pill: **Dark** / **Light**
-   - Bật **Tự khởi động cùng Windows** nếu muốn dùng hằng ngày
-   - **Phím tắt bật/tắt nhanh mọi lúc:** `Ctrl + Alt + P`
-4. *(Tùy chọn)* Cấu hình **AI (Ollama Local hoặc BYOK API Key)**:
-   - Các nút **Dịch nhanh, Copy sạch, Tính toán, Đổi tiền, Xem màu, Mở link, Mã QR** hoạt động **100% miễn phí ngay lập tức không cần API key**.
-   - Muốn dùng thêm **Tóm tắt / Sửa văn / Giải thích AI**, chọn **Ollama (Local - Free)** hoặc dán API Key cá nhân (**OpenAI, Google Gemini, DeepSeek, OpenRouter**), rồi bấm **Kiểm tra AI** -> **Lưu cài đặt**.
+- **Trên Windows:** Nhấp đúp mở `SnapPill.exe`. Lần đầu Windows SmartScreen hiện bảng cảnh báo xanh (do app mã nguồn mở cá nhân chưa mua chứng chỉ ký số) -> bấm **More info** -> **Run anyway**. Phím tắt bật/tắt nhanh: `Ctrl + Alt + P`.
+- **Trên macOS:** Lần đầu mở `SnapPill.app`, nếu macOS chặn app chưa ký Apple Developer -> vào **System Settings -> Privacy & Security -> Open Anyway**. Sau đó bật quyền trong **Privacy & Security -> Accessibility -> SnapPill** để app đọc được đoạn chữ bạn bôi đen ở mọi ứng dụng.
+- Mở **Cài đặt (Settings)** từ khay hệ thống / thanh Menu Bar để tùy chỉnh:
+  - Ngôn ngữ: **Tiếng Việt** / **English** · Giao diện: **Dark** / **Light**
+  - *(Tùy chọn)* **AI (Ollama Local hoặc BYOK API Key):** Chọn nhà cung cấp (**Ollama**, **Google Gemini**, **OpenAI**, **DeepSeek**, **OpenRouter**), chọn model có sẵn ghi chú mức tốn token `(Tiết kiệm nhất · Vừa vừa · Mạnh nhất)`, dán API key (nếu dùng cloud) -> bấm **Kiểm tra AI** -> **Lưu cài đặt**. Các tính năng **Dịch nhanh, Copy sạch, Tính toán, Đổi tiền, Xem màu, Mở link, Mã QR** luôn miễn phí 100% không cần API key.
 
 ### Bước 3: Thực hiện (Bôi đen là dùng ngay!)
 Mở bất kỳ trình duyệt, Word, PDF, VS Code hoặc chính cửa sổ **Thử nhanh** của SnapPill và dùng chuột **bôi đen**:
@@ -79,14 +73,10 @@ Mở bất kỳ trình duyệt, Word, PDF, VS Code hoặc chính cửa sổ **Th
 
 ## Tự build & chạy Unit Tests từ mã nguồn
 
-Yêu cầu: [.NET 10 SDK](https://dotnet.microsoft.com/download) trên Windows 10/11.
-
+### Windows (C# WPF · .NET 10 SDK)
 ```powershell
-# Chạy toàn bộ 24 unit tests (xUnit)
+# Chạy toàn bộ 29 unit tests (xUnit)
 dotnet test SnapPill.sln -c Release
-
-# Chạy trực tiếp cửa sổ thử nhanh
-dotnet run --project src/SnapPill/SnapPill.csproj -- --demo
 
 # Đóng gói 1 file SnapPill.exe duy nhất (chạy độc lập)
 dotnet publish src/SnapPill/SnapPill.csproj `
@@ -95,6 +85,14 @@ dotnet publish src/SnapPill/SnapPill.csproj `
   -p:IncludeNativeLibrariesForSelfExtract=true `
   -p:EnableCompressionInSingleFile=true `
   -o dist/win-x64
+```
+
+### macOS (Swift · AppKit · macOS 13+ Universal)
+```bash
+cd macos
+swift test
+./build_app.sh
+# Thành phẩm: macos/dist/SnapPill.app & macos/dist/SnapPill-macOS.zip
 ```
 
 ---

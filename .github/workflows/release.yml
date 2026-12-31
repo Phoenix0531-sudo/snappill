@@ -1,7 +1,9 @@
-name: Build & Release SnapPill (Windows)
+name: Build & Release SnapPill (Windows & macOS)
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
   workflow_dispatch:
@@ -20,7 +22,7 @@ jobs:
         with:
           dotnet-version: "10.0.x"
 
-      - name: Run Unit Tests
+      - name: Run Windows Unit Tests
         run: dotnet test SnapPill.sln -c Release
 
       - name: Publish Single-File Windows x64 EXE
@@ -34,15 +36,46 @@ jobs:
           -p:EnableCompressionInSingleFile=true
           -o dist/win-x64
 
-      - name: Package ZIP
+      - name: Package Windows ZIP
         shell: pwsh
         run: |
           Compress-Archive -Path dist/win-x64/SnapPill.exe, LICENSE, THIRD-PARTY-NOTICES.md, README.md -DestinationPath dist/SnapPill-Windows-x64.zip -Force
 
-      - name: Upload Release Assets
+      - name: Upload Windows Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: snappill-windows
+          path: |
+            dist/win-x64/SnapPill.exe
+            dist/SnapPill-Windows-x64.zip
+
+      - name: Upload Windows Release Assets
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: |
             dist/win-x64/SnapPill.exe
             dist/SnapPill-Windows-x64.zip
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run macOS Swift Tests & Build Universal App
+        run: |
+          chmod +x macos/build_app.sh
+          ./macos/build_app.sh
+
+      - name: Upload macOS Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: snappill-macos
+          path: macos/dist/SnapPill-macOS.zip
+
+      - name: Upload macOS Release Asset
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            macos/dist/SnapPill-macOS.zip
