@@ -15,6 +15,9 @@
     <Authors>Hoang Quoc Viet</Authors>
     <Description>Free, open-source floating selection action bar (PopClip alternative) with instant math, currency, QR, free translation &amp; BYOK/Ollama AI for Windows 10/11.</Description>
     <Copyright>Copyright (c) 2026 Hoang Quoc Viet - MIT License</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/hoangquocviet-dev/snappill</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 
   <ItemGroup>

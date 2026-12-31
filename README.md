@@ -99,6 +99,7 @@ dotnet publish src/SnapPill/SnapPill.csproj `
 
 ---
 
-## License
+## License & Bản quyền
 
-[MIT License](LICENSE) — Hoàn toàn miễn phí cho mục đích cá nhân và thương mại.
+- **Mã nguồn SnapPill:** Phát hành theo giấy phép **[MIT License](LICENSE)** — Copyright (c) 2026 Hoang Quoc Viet. Hoàn toàn miễn phí cho mục đích cá nhân và thương mại.
+- **Thư viện bên thứ ba & miễn trừ nhãn hiệu:** Xem đầy đủ tại **[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)**. *(SnapPill là dự án mã nguồn mở độc lập viết sạch từ đầu, không liên kết hay sao chép mã nguồn từ PopClip hay SnipDo).*
