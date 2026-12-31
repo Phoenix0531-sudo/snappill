@@ -73,12 +73,19 @@ public static class AiClient
                     string id = idProp.GetString() ?? "";
                     if (id.StartsWith("models/", StringComparison.OrdinalIgnoreCase))
                         id = id["models/".Length..];
-                    if (!string.IsNullOrWhiteSpace(id))
+                    if (!string.IsNullOrWhiteSpace(id) && IsLikelyChatModel(id))
                         list.Add(id);
                 }
             }
         }
         return list.Distinct(StringComparer.OrdinalIgnoreCase).Take(60).ToList();
+    }
+
+    private static bool IsLikelyChatModel(string id)
+    {
+        string lower = id.ToLowerInvariant();
+        string[] nonChatMarkers = ["-tts", "-image", "imagen", "veo", "embedding", "whisper", "transcribe", "audio", "moderation", "dall-e", "nano-banana"];
+        return !nonChatMarkers.Any(lower.Contains);
     }
 
     private static string BuildSystemPrompt(AiActionType action, bool isVietnamese, AppLanguage uiLang, string customExtra)

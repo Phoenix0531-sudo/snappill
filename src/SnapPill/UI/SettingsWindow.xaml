@@ -79,7 +79,7 @@
                         <TextBox x:Name="EndpointBox" Height="32" VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,0,10"
                                  Background="#111114" Foreground="#F4F4F5" BorderBrush="#3F3F46"/>
 
-                        <TextBlock x:Name="ModelLabel" Text="Chọn Model (Tiết kiệm / Vừa vừa / Nặng nhất)" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="ModelLabel" Text="Chọn Model (có ghi chú mức tốn token — bấm ↻ để tải thêm từ API)" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
                         <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>

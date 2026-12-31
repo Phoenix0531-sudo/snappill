@@ -76,7 +76,7 @@ public sealed record ModelOption(
 {
     public string DisplayLabel => string.IsNullOrWhiteSpace(NoteVi)
         ? Id
-        : $"{Id} — {(L.Current == AppLanguage.Vietnamese ? NoteVi : NoteEn)}";
+        : $"{Id} ({(L.Current == AppLanguage.Vietnamese ? NoteVi : NoteEn)})";
 
     public override string ToString() => DisplayLabel;
 }

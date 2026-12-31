@@ -75,6 +75,8 @@ public partial class SettingsWindow : Window
             return opt.Id.Trim();
 
         string raw = ModelCombo.Text.Trim();
+        int paren = raw.IndexOf(" (", StringComparison.Ordinal);
+        if (paren > 0) return raw[..paren].Trim();
         int sep = raw.IndexOf(" — ", StringComparison.Ordinal);
         return sep > 0 ? raw[..sep].Trim() : raw;
     }

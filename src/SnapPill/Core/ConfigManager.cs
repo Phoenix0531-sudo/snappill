@@ -25,9 +25,13 @@ public static class ConfigManager
             "qwen2.5:7b",
             false,
             [
-                new("llama3.2:3b", "Tiết kiệm nhất (Nhẹ RAM ~2GB)", "Lightest (~2GB RAM)"),
-                new("qwen2.5:7b", "Vừa vừa · Cân bằng (Khuyên dùng)", "Balanced (Recommended)"),
-                new("qwen2.5:14b", "Nặng nhất · Mạnh nhất (~10GB RAM)", "Heaviest · Strongest (~10GB RAM)")
+                new("llama3.2:1b", "Siêu nhẹ · ~1GB RAM", "Ultra Light · ~1GB RAM"),
+                new("llama3.2:3b", "Tiết kiệm nhất · ~2GB RAM", "Lightest · ~2GB RAM"),
+                new("gemma3:4b", "Nhanh · Nhẹ · ~3GB RAM", "Fast · Light · ~3GB RAM"),
+                new("qwen2.5:7b", "Vừa vừa · Khuyên dùng · ~5GB RAM", "Balanced · Recommended · ~5GB RAM"),
+                new("mistral:7b", "Vừa vừa · ~5GB RAM", "Balanced · ~5GB RAM"),
+                new("deepseek-r1:8b", "Suy luận · ~6GB RAM", "Reasoning · ~6GB RAM"),
+                new("qwen2.5:14b", "Nặng nhất · Mạnh nhất · ~10GB RAM", "Heaviest · Strongest · ~10GB RAM")
             ]),
         new(
             AiProviderKind.Gemini,
@@ -36,9 +40,15 @@ public static class ConfigManager
             "gemini-2.5-flash",
             true,
             [
-                new("gemini-flash-lite-latest", "Tiết kiệm nhất (Nhanh)", "Cheapest · Fastest"),
-                new("gemini-2.5-flash", "Vừa vừa · Cân bằng (Khuyên dùng)", "Balanced (Recommended)"),
-                new("gemini-pro-latest", "Nặng nhất · Mạnh nhất", "Heaviest · Strongest")
+                new("gemini-flash-lite-latest", "Tiết kiệm nhất · Ít tốn token", "Cheapest · Lowest token cost"),
+                new("gemini-3.5-flash-lite", "Nhanh · Tiết kiệm token", "Fast · Low token cost"),
+                new("gemini-3.1-flash-lite", "Nhanh · Tiết kiệm token", "Fast · Low token cost"),
+                new("gemini-2.5-flash", "Vừa vừa · Khuyên dùng", "Balanced · Recommended"),
+                new("gemini-flash-latest", "Vừa vừa · Bản Flash mới nhất", "Balanced · Latest Flash"),
+                new("gemini-3-flash-preview", "Cân bằng · Thế hệ mới", "Balanced · Preview"),
+                new("gemini-3.5-flash", "Cân bằng · Thế hệ mới", "Balanced · Next-gen"),
+                new("gemini-pro-latest", "Mạnh nhất · Tốn nhiều token", "Strongest · High token cost"),
+                new("gemini-3.1-pro-preview", "Nặng nhất · Rất tốn token", "Heaviest · Very high token cost")
             ]),
         new(
             AiProviderKind.OpenAI,
@@ -47,9 +57,13 @@ public static class ConfigManager
             "gpt-4o-mini",
             true,
             [
-                new("gpt-4.1-nano", "Tiết kiệm nhất (Nhanh)", "Cheapest · Fastest"),
-                new("gpt-4o-mini", "Vừa vừa · Cân bằng (Khuyên dùng)", "Balanced (Recommended)"),
-                new("gpt-4o", "Nặng nhất · Mạnh nhất", "Heaviest · Strongest")
+                new("gpt-4.1-nano", "Tiết kiệm nhất · Ít tốn token", "Cheapest · Lowest token cost"),
+                new("gpt-4o-mini", "Vừa vừa · Khuyên dùng", "Balanced · Recommended"),
+                new("gpt-4.1-mini", "Vừa vừa · Nhanh", "Balanced · Fast"),
+                new("gpt-4o", "Mạnh · Tốn nhiều token", "Strong · High token cost"),
+                new("gpt-4.1", "Mạnh · Tốn nhiều token", "Strong · High token cost"),
+                new("o4-mini", "Suy luận · Tốn nhiều token", "Reasoning · High token cost"),
+                new("o3", "Nặng nhất · Rất tốn token", "Heaviest · Very high token cost")
             ]),
         new(
             AiProviderKind.DeepSeek,
@@ -58,8 +72,8 @@ public static class ConfigManager
             "deepseek-chat",
             true,
             [
-                new("deepseek-chat", "Tiết kiệm · Vừa vừa (Khuyên dùng)", "Cheapest · Balanced (Recommended)"),
-                new("deepseek-reasoner", "Nặng nhất · Suy luận sâu", "Heaviest · Deep Reasoning")
+                new("deepseek-chat", "Tiết kiệm · Vừa vừa · Khuyên dùng", "Cheapest · Balanced · Recommended"),
+                new("deepseek-reasoner", "Nặng nhất · Tốn nhiều token suy luận", "Heaviest · High reasoning token cost")
             ]),
         new(
             AiProviderKind.OpenRouter,
@@ -68,9 +82,14 @@ public static class ConfigManager
             "openai/gpt-4o-mini",
             true,
             [
-                new("google/gemini-2.5-flash-lite", "Tiết kiệm nhất (Nhanh)", "Cheapest · Fastest"),
-                new("openai/gpt-4o-mini", "Vừa vừa · Cân bằng (Khuyên dùng)", "Balanced (Recommended)"),
-                new("anthropic/claude-3.5-sonnet", "Nặng nhất · Mạnh nhất", "Heaviest · Strongest")
+                new("google/gemini-2.5-flash-lite", "Tiết kiệm nhất · Ít tốn token", "Cheapest · Lowest token cost"),
+                new("deepseek/deepseek-chat-v3-0324:free", "Miễn phí · Nhanh", "Free · Fast"),
+                new("meta-llama/llama-3.3-70b-instruct:free", "Miễn phí · Ổn định", "Free · Reliable"),
+                new("openai/gpt-4o-mini", "Vừa vừa · Khuyên dùng", "Balanced · Recommended"),
+                new("google/gemini-2.5-flash", "Vừa vừa · Nhanh", "Balanced · Fast"),
+                new("anthropic/claude-3.5-haiku", "Nhanh · Ít tốn token", "Fast · Low token cost"),
+                new("anthropic/claude-3.5-sonnet", "Mạnh nhất · Tốn nhiều token", "Strongest · High token cost"),
+                new("openai/gpt-4o", "Nặng nhất · Tốn nhiều token", "Heaviest · High token cost")
             ]),
         new(
             AiProviderKind.Custom,
