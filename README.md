@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/hoangquocviet-dev/snappill/releases"><strong>Tải SnapPill.exe (Windows 10/11 64-bit)</strong></a> ·
-  <a href="assets/snappill-guide.mp4"><strong>Xem Video Hướng Dẫn Đầy Đủ (MP4 HD)</strong></a> ·
+  <a href="https://github.com/hoangquocviet-dev/snappill/releases/download/v1.0.0/snappill-guide.mp4"><strong>Xem Video Hướng Dẫn Đầy Đủ (MP4 HD)</strong></a> ·
   <a href="#huong-dan-tai-setup-va-thuc-hien"><strong>Hướng dẫn 3 bước</strong></a>
 </p>
 
@@ -17,8 +17,8 @@
 
 ## Video hướng dẫn (Tải + Setup + Thực hiện)
 
-> Xem nhanh bản xem trước ở GIF phía trên, hoặc mở trực tiếp file video hướng dẫn HD 1280×720 đầy đủ 3 bước tại:  
-> **[`assets/snappill-guide.mp4`](assets/snappill-guide.mp4)** *(~700 KB — hướng dẫn Tải từ GitHub Releases -> Mở & Setup -> Thực hiện bôi đen thực tế).*
+> Xem nhanh bản xem trước ở GIF phía trên, hoặc mở/tải trực tiếp video hướng dẫn HD 1280×720 đầy đủ 3 bước tại:  
+> **[Xem / Tải `snappill-guide.mp4` (HD 720p, ~685 KB)](https://github.com/hoangquocviet-dev/snappill/releases/download/v1.0.0/snappill-guide.mp4)** *(Tải từ GitHub Releases -> Mở & Setup -> Thực hiện bôi đen thực tế).*
 
 *(Khi tạo GitHub Release / chỉnh sửa README trực tiếp trên web GitHub, bạn cũng có thể kéo thả file `assets/snappill-guide.mp4` vào khung mô tả để GitHub tự tạo trình phát video inline có nút Play).*
 
