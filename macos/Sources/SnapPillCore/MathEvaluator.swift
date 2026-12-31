@@ -36,8 +36,11 @@ public enum MathEvaluator {
 
     public static func formatNumber(_ value: Double) -> String {
         let formatter = NumberFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.locale = Locale(identifier: "en_US")
         formatter.numberStyle = .decimal
+        formatter.usesGroupingSeparator = true
+        formatter.groupingSeparator = ","
+        formatter.decimalSeparator = "."
         if abs(value - value.rounded()) < 1e-9 && abs(value) < 1e15 {
             formatter.maximumFractionDigits = 0
             return formatter.string(from: NSNumber(value: Int64(value.rounded()))) ?? "\(Int64(value.rounded()))"
