@@ -1,9 +1,7 @@
-name: Build & Release SnapPill (Windows & macOS)
+name: CD — Build & Publish Release (Windows & macOS)
 
 on:
   push:
-    branches:
-      - main
     tags:
       - "v*"
   workflow_dispatch:
@@ -12,7 +10,8 @@ permissions:
   contents: write
 
 jobs:
-  build-windows:
+  release-windows:
+    name: Package Windows x64
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,8 +55,10 @@ jobs:
           files: |
             dist/win-x64/SnapPill.exe
             dist/SnapPill-Windows-x64.zip
+            assets/snappill-guide.mp4
 
-  build-macos:
+  release-macos:
+    name: Package macOS Universal
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4

@@ -1,5 +1,12 @@
 # SnapPill — PopClip & Smart AI Pill cho Windows & macOS
 
+<p align="left">
+  <a href="https://github.com/hoangquocviet-dev/snappill/actions/workflows/ci.yml"><img src="https://github.com/hoangquocviet-dev/snappill/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/hoangquocviet-dev/snappill/releases"><img src="https://img.shields.io/github/v/release/hoangquocviet-dev/snappill?color=2563EB" alt="Latest Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22C55E" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20%7C%20macOS%2013%2B-18181B" alt="Platforms" />
+</p>
+
 > **Miễn phí 100% · Mã nguồn mở (MIT) · Không thu phí tháng · Không tracking**  
 > Bôi đen văn bản ở bất kỳ ứng dụng nào trên **Windows 10/11** và **macOS 13+** (Chrome, Safari, Edge, VS Code, Word, PDF, Notes...) — thanh công cụ nổi kiểu PopClip bật lên ngay trên con trỏ mà **không làm mất vùng chọn**.
 
