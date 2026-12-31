@@ -85,9 +85,18 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,8,0">
-                                <TextBlock x:Name="ModelLabel" Text="Model" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
-                                <TextBox x:Name="ModelBox" Height="32" VerticalContentAlignment="Center" Padding="8,0"
-                                         Background="#111114" Foreground="#F4F4F5" BorderBrush="#3F3F46"/>
+                                <TextBlock x:Name="ModelLabel" Text="Model (chọn trong danh sách)" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="ModelCombo" Height="32" IsEditable="True" VerticalContentAlignment="Center"/>
+                                    <Button x:Name="RefreshModelsBtn" Grid.Column="1" Content="↻" ToolTip="Tải danh sách model từ nhà cung cấp / Ollama"
+                                            Width="32" Height="32" Margin="6,0,0,0" Cursor="Hand"
+                                            Background="#27272A" Foreground="#E4E4E7" BorderThickness="0"
+                                            Click="RefreshModelsBtn_Click"/>
+                                </Grid>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Margin="8,0,0,0">
                                 <TextBlock x:Name="ApiKeyLabel" Text="API Key (để trống nếu dùng Ollama)" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,4"/>
@@ -100,7 +109,7 @@
                         <TextBox x:Name="CustomPromptBox" Height="32" VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,0,12"
                                  Background="#111114" Foreground="#F4F4F5" BorderBrush="#3F3F46"/>
 
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
                             <Button x:Name="TestAiBtn" Content="Kiểm tra kết nối AI" Padding="14,7" Cursor="Hand"
                                     Background="#27272A" Foreground="#F4F4F5" BorderThickness="0" Click="TestAiBtn_Click"/>
                             <TextBlock x:Name="TestStatusText" VerticalAlignment="Center" Margin="12,0,0,0" FontSize="12" Foreground="#A1A1AA"/>

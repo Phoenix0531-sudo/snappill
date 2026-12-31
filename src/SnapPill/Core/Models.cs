@@ -74,7 +74,8 @@ public sealed record AiProviderPreset(
     string DisplayName,
     string DefaultEndpoint,
     string DefaultModel,
-    bool RequiresApiKey);
+    bool RequiresApiKey,
+    IReadOnlyList<string> SuggestedModels);
 
 public sealed record SmartChipInfo(
     string Label,

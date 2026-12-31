@@ -18,12 +18,48 @@ public static class ConfigManager
 
     public static readonly IReadOnlyList<AiProviderPreset> Presets =
     [
-        new(AiProviderKind.Ollama, "Ollama (Local - Free)", "http://localhost:11434/v1/chat/completions", "qwen2.5:7b", false),
-        new(AiProviderKind.OpenAI, "OpenAI (BYOK)", "https://api.openai.com/v1/chat/completions", "gpt-4o-mini", true),
-        new(AiProviderKind.Gemini, "Google Gemini (BYOK)", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-2.5-flash", true),
-        new(AiProviderKind.DeepSeek, "DeepSeek (BYOK)", "https://api.deepseek.com/v1/chat/completions", "deepseek-chat", true),
-        new(AiProviderKind.OpenRouter, "OpenRouter (BYOK)", "https://openrouter.ai/api/v1/chat/completions", "openai/gpt-4o-mini", true),
-        new(AiProviderKind.Custom, "Custom OpenAI-Compatible", "http://localhost:1234/v1/chat/completions", "local-model", false)
+        new(
+            AiProviderKind.Ollama,
+            "Ollama (Local - Free)",
+            "http://localhost:11434/v1/chat/completions",
+            "qwen2.5:7b",
+            false,
+            ["qwen2.5:7b", "llama3.2:3b", "gemma3:4b", "mistral:7b", "deepseek-r1:8b"]),
+        new(
+            AiProviderKind.Gemini,
+            "Google Gemini (BYOK)",
+            "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+            "gemini-2.5-flash",
+            true,
+            ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro", "gemini-2.0-flash"]),
+        new(
+            AiProviderKind.OpenAI,
+            "OpenAI (BYOK)",
+            "https://api.openai.com/v1/chat/completions",
+            "gpt-4o-mini",
+            true,
+            ["gpt-4o-mini", "gpt-4.1-mini", "gpt-4.1-nano", "gpt-4o", "o4-mini"]),
+        new(
+            AiProviderKind.DeepSeek,
+            "DeepSeek (BYOK)",
+            "https://api.deepseek.com/v1/chat/completions",
+            "deepseek-chat",
+            true,
+            ["deepseek-chat", "deepseek-reasoner"]),
+        new(
+            AiProviderKind.OpenRouter,
+            "OpenRouter (BYOK)",
+            "https://openrouter.ai/api/v1/chat/completions",
+            "openai/gpt-4o-mini",
+            true,
+            ["openai/gpt-4o-mini", "google/gemini-2.5-flash", "anthropic/claude-3.5-haiku", "deepseek/deepseek-chat-v3-0324:free", "meta-llama/llama-3.3-70b-instruct:free"]),
+        new(
+            AiProviderKind.Custom,
+            "Custom OpenAI-Compatible",
+            "http://localhost:1234/v1/chat/completions",
+            "local-model",
+            false,
+            ["local-model"])
     ];
 
     public static string DefaultConfigPath =>

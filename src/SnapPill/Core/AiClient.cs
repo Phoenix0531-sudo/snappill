@@ -40,6 +40,47 @@ public static class AiClient
             ct);
     }
 
+    public static async Task<List<string>> FetchModelsAsync(AppConfig config, CancellationToken ct = default)
+    {
+        string endpoint = config.AiEndpoint.Trim();
+        if (string.IsNullOrWhiteSpace(endpoint))
+            return [];
+
+        // Derive OpenAI-compatible /models endpoint from /chat/completions
+        string modelsUrl = endpoint.EndsWith("/chat/completions", StringComparison.OrdinalIgnoreCase)
+            ? endpoint[..^"/chat/completions".Length] + "/models"
+            : endpoint.TrimEnd('/') + "/models";
+
+        using var req = new HttpRequestMessage(HttpMethod.Get, modelsUrl);
+        if (!string.IsNullOrWhiteSpace(config.AiApiKey))
+        {
+            req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", config.AiApiKey.Trim());
+        }
+
+        using var resp = await Http.SendAsync(req, ct);
+        if (!resp.IsSuccessStatusCode)
+            return [];
+
+        string body = await resp.Content.ReadAsStringAsync(ct);
+        using var doc = JsonDocument.Parse(body);
+        var list = new List<string>();
+        if (doc.RootElement.TryGetProperty("data", out var data) && data.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var item in data.EnumerateArray())
+            {
+                if (item.TryGetProperty("id", out var idProp) && idProp.ValueKind == JsonValueKind.String)
+                {
+                    string id = idProp.GetString() ?? "";
+                    if (id.StartsWith("models/", StringComparison.OrdinalIgnoreCase))
+                        id = id["models/".Length..];
+                    if (!string.IsNullOrWhiteSpace(id))
+                        list.Add(id);
+                }
+            }
+        }
+        return list.Distinct(StringComparer.OrdinalIgnoreCase).Take(60).ToList();
+    }
+
     private static string BuildSystemPrompt(AiActionType action, bool isVietnamese, AppLanguage uiLang, string customExtra)
     {
         string uiOutputLang = uiLang == AppLanguage.Vietnamese ? "Vietnamese" : "English";
