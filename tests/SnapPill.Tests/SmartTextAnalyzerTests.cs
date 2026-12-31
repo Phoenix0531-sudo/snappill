@@ -26,10 +26,15 @@ public class SmartTextAnalyzerTests
         Assert.Equal("rgb(99, 102, 241)", res.InstantChip.CopyValue);
     }
 
-    [Fact]
-    public void Analyze_DetectsUsdToVndCurrencyChip()
+    [Theory]
+    [InlineData("$29.99")]
+    [InlineData("2347$")]
+    [InlineData("2347 $")]
+    [InlineData("50€")]
+    [InlineData("249 USD")]
+    public void Analyze_DetectsCurrencyToVndChip(string input)
     {
-        var res = SmartTextAnalyzer.Analyze("$29.99");
+        var res = SmartTextAnalyzer.Analyze(input);
         Assert.NotNull(res.InstantChip);
         Assert.Contains("₫", res.InstantChip!.Label);
         Assert.Contains("VND", res.InstantChip.CopyValue);

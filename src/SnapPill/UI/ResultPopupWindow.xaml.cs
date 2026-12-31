@@ -42,7 +42,7 @@ public partial class ResultPopupWindow : Window
         PositionAndShow(anchorLeft, anchorTop);
     }
 
-    public void ShowTextResult(string title, string badge, string text, bool canReplace, bool showSettingsButton)
+    public void ShowTextResult(string title, string badge, string text, bool canReplace, bool showSettingsButton, bool hideCopyButton = false)
     {
         _resultText = text;
         TitleText.Text = title;
@@ -56,7 +56,7 @@ public partial class ResultPopupWindow : Window
         ReplaceBtn.Content = L.Replace;
         SettingsBtn.Content = L.Settings;
 
-        CopyBtn.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
+        CopyBtn.Visibility = (!hideCopyButton && !string.IsNullOrEmpty(text)) ? Visibility.Visible : Visibility.Collapsed;
         ReplaceBtn.Visibility = canReplace && !string.IsNullOrEmpty(text) ? Visibility.Visible : Visibility.Collapsed;
         SettingsBtn.Visibility = showSettingsButton ? Visibility.Visible : Visibility.Collapsed;
         FooterPanel.Visibility = Visibility.Visible;

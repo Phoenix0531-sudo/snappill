@@ -248,7 +248,7 @@ public static partial class SmartTextAnalyzer
     [GeneratedRegex(@"^([$€£¥₩])\s*([0-9][0-9,]*(?:\.[0-9]+)?)$")]
     private static partial Regex CurrencyPrefixRegex();
 
-    [GeneratedRegex(@"^([0-9][0-9,]*(?:\.[0-9]+)?)\s*(USD|EUR|GBP|JPY|KRW|CNY|RMB|SGD|AUD)$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^([0-9][0-9,]*(?:\.[0-9]+)?)\s*(USD|EUR|GBP|JPY|KRW|CNY|RMB|SGD|AUD|[$€£¥₩])$", RegexOptions.IgnoreCase)]
     private static partial Regex CurrencySuffixRegex();
 
     [GeneratedRegex(@"^([0-9][0-9,]*(?:\.[0-9]+)?)\s*(vnd|vnđ|đ|k|tr|triệu)$", RegexOptions.IgnoreCase)]

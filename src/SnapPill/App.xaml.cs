@@ -221,7 +221,7 @@ public partial class App : System.Windows.Application
         {
             if (!ct.IsCancellationRequested)
             {
-                _resultWindow?.ShowTextResult(title, "Error", ex.Message, canReplace: false, showSettingsButton: true);
+                _resultWindow?.ShowTextResult(title, L.T("Chưa kết nối AI", "AI Notice"), ex.Message, canReplace: false, showSettingsButton: true, hideCopyButton: true);
             }
         }
     }

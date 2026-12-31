@@ -97,7 +97,20 @@ public static class AiClient
             req.Headers.TryAddWithoutValidation("X-Title", "SnapPill");
         }
 
-        using var resp = await Http.SendAsync(req, ct);
+        HttpResponseMessage resp;
+        try
+        {
+            resp = await Http.SendAsync(req, ct);
+        }
+        catch (HttpRequestException) when (config.AiEndpoint.Contains("localhost", StringComparison.OrdinalIgnoreCase) ||
+                                           config.AiEndpoint.Contains("127.0.0.1", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException(L.T(
+                "Chưa bật Ollama trên máy (localhost:11434).\nHãy mở Ollama, hoặc bấm nút Cài đặt bên dưới để nhập API key cá nhân (Google Gemini / OpenRouter / OpenAI / DeepSeek).",
+                "Local Ollama is not running (localhost:11434).\nStart Ollama, or click Settings below to enter your own API key (Google Gemini / OpenRouter / OpenAI / DeepSeek)."));
+        }
+
+        using var _ = resp;
         string body = await resp.Content.ReadAsStringAsync(ct);
 
         if (!resp.IsSuccessStatusCode)
